@@ -32,6 +32,7 @@ body:has(#t9-show[open]) {overflow:hidden;}
 .t9-stage {flex:1; display:grid; align-items:center; padding:2rem 0;}
 .t9-card {width:min(820px,100%); margin:auto; border-left:3px solid #ff8cb4; padding-left:clamp(18px,4vw,64px);}
 #t9-name {font-size:clamp(2.8rem,8vw,7.6rem);}
+#t9-show:not(.revealed) #t9-name {font-family:'Arial Narrow',Arial,sans-serif; font-size:clamp(2rem,6.6vw,5.25rem); font-weight:700; letter-spacing:.045em; word-spacing:.08em; line-height:1.12; overflow-wrap:normal;}
 #t9-show.revealed #t9-name {color:#ffb6c4; animation:t9-in .48s ease-out;}
 .t9-quiet {color:white; border:1px solid #fff6; border-radius:2rem; padding:.65em 1em; background:#251327;}
 .t9-quiet:disabled {visibility:hidden;}
