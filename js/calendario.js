@@ -291,7 +291,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "GP TEXAS",
 
         date:
-            "10 DICIEMBRE",
+            "QUALY · 15 DICIEMBRE / CARRERA · 16 DICIEMBRE",
 
         description:
             "Cada equipo enviará a sus dos mejores pilotos para disputar una carrera al 100% de distancia.",

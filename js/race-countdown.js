@@ -112,7 +112,8 @@ document.addEventListener("DOMContentLoaded", () => {
             round: "POST",
             gp: "TEXAS 100%",
             format: "SUPERCONSTRUCTORES",
-            special: "2026-12-10T22:00:00+01:00"
+            qualy: "2026-12-15T22:00:00+01:00",
+            race: "2026-12-16T22:00:00+01:00"
         }
 
     ];
@@ -188,16 +189,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
-            if (event.special) {
-
-                sessions.push({
-                    round: event.round,
-                    gp: event.gp,
-                    format: event.format,
-                    division: "EVENTO ESPECIAL",
-                    date: new Date(event.special)
-                });
-
+            if (event.qualy && event.race) {
+                for (const [label, start] of [["QUALY", event.qualy], ["CARRERA", event.race]]) {
+                    sessions.push({
+                        round: event.round,
+                        gp: event.gp,
+                        format: event.format,
+                        division: "SUPERCONSTRUCTORES · " + label,
+                        date: new Date(start)
+                    });
+                }
             }
 
         });
