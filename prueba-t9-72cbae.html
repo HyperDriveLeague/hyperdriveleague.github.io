@@ -152,7 +152,7 @@ SOFTWARE.</script></head>
 <div id="locked">
 <div class="drive-view"><canvas id="street" width="960" height="420" aria-hidden="true"></canvas>
 <div class="drive-hud"><span id="road-label"></span><strong id="meters"></strong></div>
-<div class="drive-intro" id="brief"><h2 class="display" id="lock-title" tabindex="-1">Night Run</h2><p>Cambia de carril y atraviesa los arcos de neón hasta completar el contador.</p><button id="ignition" class="t9-button">Arrancar motor</button></div>
+<div class="drive-intro" id="brief"><h2 class="display" id="lock-title" tabindex="-1">Night Run</h2><p>Cambia de carril y atraviesa los arcos de neón hasta completar el contador.</p><button id="ignition" class="t9-button">Ronda 1</button></div>
 </div>
 <div class="drive-controls"><button id="left" aria-label="Cambiar al carril izquierdo">←</button><span id="navigator" role="status">Usa las flechas o los mandos táctiles.</span><button id="right" aria-label="Cambiar al carril derecho">→</button></div>
 </div>
@@ -170,7 +170,11 @@ SOFTWARE.</script></head>
 
 const canvas = el('street');
     const ctx = canvas.getContext('2d');
-    const gates = [1,-1,1,-1,1,1,-1];
+    const gateLanes = [
+        [1], [-1,1], [1,0,-1], [-1,1,0,-1],
+        [1,-1,0,1,-1], [1,0,-1,1,-1,1], [-1,1,-1,0,1,-1,1]
+    ];
+    function gateLabel() { return ['izquierdo','central','derecho'][targetLane()+1]; }
     const palettes = [
         ['#211a50','#dd5793','#ffbd75'], ['#291338','#df6958','#ffcb86'],
         ['#0c2442','#864ba2','#ffaec5'], ['#33205d','#f071ab','#ffd689'],
@@ -180,7 +184,7 @@ const canvas = el('street');
     let frame = 0, running = false, distance = 0, finish = 150, lane = 0, steer = 0, last = 0;
     let cleared = 0;
     function targetLane() {
-        return gates[index] * (cleared % 2 ? -1 : 1);
+        return gateLanes[index][cleared];
     }
     function updateCounter() {
         el('road-label').textContent = 'ARCOS  ' + cleared + ' / ' + (index + 1);
@@ -243,10 +247,11 @@ const canvas = el('street');
     }
     new ResizeObserver(resizeRoad).observe(canvas);
     function prepareDrive() {
-        stopDrive();cleared=0;distance=0;finish=120;lane=steer=0;
+        stopDrive();cleared=0;distance=0;finish=120-index*5;lane=steer=0;
         el('brief').hidden=false;
         updateCounter();
-        el('meters').textContent='120 m';
+        el('meters').textContent=finish+' m';
+        el('ignition').textContent='Ronda '+(index+1);
         el('navigator').textContent='Usa las flechas o los mandos táctiles.';
         resizeRoad();el('ignition').focus();
     }
@@ -263,23 +268,23 @@ const canvas = el('street');
                 if (cleared === index + 1) { stopDrive(); solved++; render();
                     if (solved === rounds.length) recapTimer = setTimeout(showRecap, 6500);
                     return; }
-                el('navigator').textContent = 'Arco superado. Siguiente por la ' + (targetLane() > 0 ? 'derecha.' : 'izquierda.');
+                el('navigator').textContent = 'Arco superado. Siguiente: carril ' + gateLabel() + '.';
             } else {
-                el('navigator').textContent = 'Arco perdido. Reintenta por la ' + (targetLane() > 0 ? 'derecha.' : 'izquierda.');
+                el('navigator').textContent = 'Arco perdido. Reintenta por el carril ' + gateLabel() + '.';
             }
-            finish += 105;
+            finish += 105 - index * 6;
         }
         frame=requestAnimationFrame(drive);
     }
     function changeLane(direction){
         if(!running)return;
         lane=Math.max(-1,Math.min(1,lane+direction));
-        el('navigator').textContent='Carril '+(['izquierdo','central','derecho'][lane+1])+' · Arco '+(targetLane()>0?'a la derecha':'a la izquierda');
+        el('navigator').textContent='Carril '+(['izquierdo','central','derecho'][lane+1])+' · Arco en el carril '+gateLabel();
     }
     el('ignition').onclick=()=>{
         if(running)return;
         running=true;el('brief').hidden=true;
-        el('navigator').textContent='Cruza el arco del carril '+(targetLane()>0?'derecho.':'izquierdo.');
+        el('navigator').textContent='Cruza el arco del carril '+gateLabel()+'.';
         el(targetLane()>0?'right':'left').focus();last=performance.now();frame=requestAnimationFrame(drive);
     };
     el('left').onclick=()=>changeLane(-1);el('right').onclick=()=>changeLane(1);
