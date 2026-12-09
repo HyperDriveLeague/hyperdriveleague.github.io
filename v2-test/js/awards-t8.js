@@ -93,7 +93,7 @@ async function loadStats(){
   if(profileResult.error)return message(profileResult.error.message);
   const profiles=new Map((profileResult.data||[]).map(p=>[p.id,p]));
   const ballotCards=[...ballots].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).map(b=>{
-    const profile=profiles.get(b.user_id),pilotName=profile?.display_name||driver(profile?.driver_id).nickname||'Piloto sin nombre';
+    const profile=profiles.get(b.user_id),pilotName=profile?.driver_id?driver(profile.driver_id).nickname:(profile?.display_name||'Usuario'),accountName=profile?.display_name||'';
     const submittedAt=new Date(b.created_at).toLocaleString('es-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'});
     const voteRows=categories.map(c=>{
       const vote=(b.votes||[]).find(v=>v.category_id===c.id);
@@ -105,7 +105,7 @@ async function loadStats(){
     const rejectedAt=b.rejected_at?new Date(b.rejected_at).toLocaleString('es-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'}):'';
     const status=b.status==='rejected'?'<span class="ballot-status rejected">Rechazada'+(rejectedAt?' · '+esc(rejectedAt):'')+'</span>':'<span class="ballot-status submitted">Válida</span>';
     const rejectButton=b.status==='submitted'?'<button class="btn" data-reject="'+esc(b.ballot_id)+'">Rechazar papeleta</button>':'';
-    return '<article class="ballot-card"><div class="row"><strong>'+esc(pilotName)+'</strong>'+status+'<span class="muted">Enviada: '+esc(submittedAt)+'</span>'+rejectButton+'</div><details><summary>Ver papeleta completa · '+(b.votes||[]).length+' respuestas</summary><div class="ballot-votes">'+voteRows+'</div></details></article>';
+    return '<article class="ballot-card"><div class="row"><strong>'+esc(pilotName)+'</strong>'+(accountName&&accountName!==pilotName?'<span class="muted"> · '+esc(accountName)+'</span>':'')+status+'<span class="muted">Enviada: '+esc(submittedAt)+'</span>'+rejectButton+'</div><details><summary>Ver papeleta completa · '+(b.votes||[]).length+' respuestas</summary><div class="ballot-votes">'+voteRows+'</div></details></article>';
   }).join('');
   stats.innerHTML='<h2>Seguimiento de votaciones</h2><div class="stat"><strong>'+validBallots.length+'</strong> papeletas válidas</div><div class="stat"><strong>'+categories.length+'</strong> categorías</div>'+categories.map(c=>{let counts={};validBallots.forEach(b=>(b.votes||[]).filter(v=>v.category_id===c.id).forEach(v=>counts[v.option_key||v.driver_id]=(counts[v.option_key||v.driver_id]||0)+1));let total=Object.values(counts).reduce((a,b)=>a+b,0);return '<div class="panel"><h3 class="gold">'+esc(c.name)+'</h3><p class="muted">'+total+' votos</p>'+nominees.filter(n=>n.category_id===c.id).sort((a,b)=>(counts[candidate(b).id]||0)-(counts[candidate(a).id]||0)).map(n=>{let v=counts[candidate(n).id]||0,p=total?Math.round(v/total*100):0;return '<div class="row"><span>'+esc(candidate(n).nickname)+' · '+esc(candidate(n).detail)+'</span><strong>'+v+' ('+p+'%)</strong></div><div class="bar"><span style="width:'+p+'%"></span></div>'}).join('')+'</div>'}).join('')+'<section class="panel"><h2>Papeletas individuales</h2><p class="muted">Solo administración puede consultar estas respuestas. Rechazar una papeleta la excluye del recuento y permite que el piloto vuelva a votar.</p>'+(ballotCards||'<p class="muted">Todavía no hay papeletas.</p>')+'</section>';
   stats.querySelectorAll('[data-reject]').forEach(button=>button.onclick=async()=>{
