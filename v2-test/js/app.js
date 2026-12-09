@@ -29,6 +29,14 @@
   let currentRoles = [];
   let currentDriver = null;
 
+  function continueToAwards() {
+    if (new URLSearchParams(location.search).get('redirect') === 'awards-t8.html') {
+      location.replace('awards-t8.html');
+      return true;
+    }
+    return false;
+  }
+
   seasonBadge.textContent = `TEMPORADA ${config.currentSeason}`;
 
   const roleNames = { pilot: 'Piloto', team_principal: 'Team Principal', staff: 'Staff', caster: 'Caster', admin: 'Admin' };
@@ -140,6 +148,7 @@
       systemIndicator.textContent = 'REVISAR';
       systemIndicator.classList.remove('ok');
     }
+    continueToAwards();
   }
 
   function formatDivision(value) {
