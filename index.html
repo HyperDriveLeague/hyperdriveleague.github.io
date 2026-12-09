@@ -241,13 +241,18 @@ SOFTWARE.</script>
 .t9-cover .hero-next-race { position:static; width:100%; min-width:0; box-sizing:border-box; border-color:#ffd28a; background:#201327ec; }
 @media(max-width:900px){.t9-cover{grid-template-columns:1fr}.t9-cover .hero-next-race{max-width:400px}}
 </style><style>
-.awards-cover{background-image:linear-gradient(90deg,rgba(5,5,6,.94) 0%,rgba(5,5,6,.8) 44%,rgba(5,5,6,.12) 100%),linear-gradient(0deg,rgba(5,5,6,.55),transparent 60%),url('images/awards/gala-t8.png')!important;background-position:center,right center!important;background-size:cover,cover,cover!important;background-repeat:no-repeat!important;align-items:center!important;min-height:min(80svh,830px)}
-.awards-cover h1 span{color:#f0c66c!important}.awards-cover-logo{display:block;width:clamp(125px,18vw,220px);max-height:90px;object-fit:contain;object-position:left center;margin:0 0 1.4rem}
-.awards-vote-button{display:inline-block;text-decoration:none;background:linear-gradient(110deg,#c2943c,#ffe5a0,#c2943c)!important;color:#17120a!important;letter-spacing:.08em;box-shadow:0 8px 34px #d5a74c55}
-.awards-gala-dates{align-self:center;display:flex;flex-direction:column;gap:8px;min-width:0!important;padding:clamp(22px,3vw,38px);border:1px solid #e6bf6e88!important;background:rgba(13,12,10,.82)!important;backdrop-filter:blur(8px);box-shadow:0 16px 55px #0009}
-.awards-gala-dates strong{font-size:clamp(1.05rem,2vw,1.5rem);color:#fff4d2}
-.awards-date-note{color:#bcb7aa;font-size:.84rem}.awards-gala-divider{height:1px;width:100%;margin:12px 0;background:linear-gradient(90deg,#f0c66c,transparent)}
-@media(max-width:650px){.awards-cover{grid-template-columns:1fr!important;gap:1.4rem!important;min-height:84svh;background-image:linear-gradient(0deg,rgba(5,5,6,.94) 4%,rgba(5,5,6,.66) 64%,rgba(5,5,6,.15) 100%),url('images/awards/gala-t8.png')!important;background-position:center,66% top!important;background-size:cover,auto 100%!important}.awards-cover-logo{width:125px;margin-bottom:1rem}.awards-gala-dates{width:100%;box-sizing:border-box;padding:18px}}
+.t9-cover.awards-cover{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,370px);align-items:center;gap:clamp(28px,5vw,76px);min-height:min(74svh,760px);padding:clamp(38px,6.5vw,100px);box-sizing:border-box;color:#fff4df;font-family:inherit;background-color:#080808;background-image:linear-gradient(90deg,rgba(5,5,6,.94) 0%,rgba(5,5,6,.76) 43%,rgba(5,5,6,.05) 100%),linear-gradient(0deg,rgba(5,5,6,.46),transparent 58%),url('images/awards/gala-t8.png');background-position:center,right center;background-size:cover;background-repeat:no-repeat}
+.awards-cover .t9-copy{position:relative;z-index:1;max-width:680px}.awards-cover .t9-kicker{color:#f2cb72;font-size:.82rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.awards-cover-logo{display:block;width:clamp(90px,9vw,132px);max-height:58px;object-fit:contain;object-position:left center;margin:0 0 1.15rem}
+.awards-cover h1{font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(3.2rem,7.4vw,7.4rem);font-weight:900;line-height:.91;letter-spacing:-.025em;text-transform:uppercase;margin:.18em 0;overflow-wrap:anywhere;color:#fff4df}
+.awards-cover h1 span{display:block;color:#f0c66c}.awards-cover .t9-copy>p:not(.t9-kicker){max-width:38ch;line-height:1.55;margin:1.25em 0;color:#e3ddcf}
+.awards-vote-button{display:inline-block;padding:1em 1.5em;border:1px solid #ffe6a4;border-radius:5px;text-decoration:none;background:linear-gradient(110deg,#b98935,#ffe5a0,#c2943c);color:#17120a!important;font-weight:900;letter-spacing:.1em;box-shadow:0 8px 34px #d5a74c55;transition:transform .18s ease,filter .18s ease}
+.awards-vote-button:hover{transform:translateY(-2px);filter:brightness(1.08)}.awards-vote-button span{margin-left:1rem}
+.awards-countdown{position:relative;z-index:1;align-self:center;display:flex;flex-direction:column;gap:10px;width:100%;min-width:0!important;box-sizing:border-box;padding:clamp(20px,2.4vw,32px);border:1px solid #dfb75f88!important;border-radius:12px;background:rgba(11,11,12,.84)!important;backdrop-filter:blur(8px);box-shadow:0 18px 58px #0009}
+.awards-countdown .next-label{color:#f1ce7b;font-size:.75rem;font-weight:900;letter-spacing:.13em}.awards-countdown>strong{font-size:clamp(1.25rem,2.1vw,1.8rem);line-height:1.15;color:#fff1cf}.awards-countdown .next-info{color:#c6c0b3;font-size:.88rem;font-weight:700}
+.awards-countdown .next-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}.awards-countdown .countdown-box{min-width:0;padding:13px 5px;text-align:center;border:1px solid #ffffff20;border-radius:7px;background:#ffffff09}.awards-countdown .countdown-number{display:block;color:#fff;font-size:clamp(19px,2.4vw,29px);font-weight:900;line-height:1}.awards-countdown .countdown-text{display:block;margin-top:6px;color:#c7b98e;font-size:9px;font-weight:800;letter-spacing:.08em}
+@media(max-width:760px){.t9-cover.awards-cover{grid-template-columns:1fr;gap:24px;min-height:84svh;padding:34px 22px;background-image:linear-gradient(0deg,rgba(5,5,6,.96) 3%,rgba(5,5,6,.74) 54%,rgba(5,5,6,.14) 100%),url('images/awards/gala-t8.png');background-position:center,65% center;background-size:cover,cover}.awards-cover-logo{width:96px;margin-bottom:.8rem}.awards-cover h1{font-size:clamp(3rem,13vw,5rem)}.awards-countdown{padding:18px}.awards-countdown .countdown-number{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.awards-vote-button{transition:none}}
 </style></head>
 
 <body>
@@ -264,20 +269,17 @@ SOFTWARE.</script>
 
         <section class="t9-cover awards-cover" aria-labelledby="t9-heading">
   <div class="t9-copy">
-    <p class="t9-kicker">HyperDrive League · Temporada 8</p>
+    <p class="t9-kicker">GALA OFICIAL · TEMPORADA 8</p>
     <img class="awards-cover-logo" src="images/logo/hyperdrive-logo.png" alt="HyperDrive League">
-    <h1 id="t9-heading">Premios<span>HyperDrive.</span></h1>
-    <p>La temporada merece una noche especial. Entra a votar por tus favoritos y acompáñanos en la gala de premios.</p>
+    <h1 id="t9-heading">HyperDrive<span>T8 Awards</span></h1>
+    <p>Vota por tus favoritos de la temporada y acompáñanos en la gala.</p>
     <a class="t9-button awards-vote-button" href="https://hyperdriveleague.github.io/v2-test/awards-t8.html">VOTAR <span aria-hidden="true">↗</span></a>
   </div>
-  <aside class="hero-next-race awards-gala-dates" aria-label="Fechas de votación y gala">
-    <span class="next-label">CIERRE DE VOTACIONES</span>
-    <strong>17 DICIEMBRE · 18:00</strong>
-    <span class="awards-date-note">Hora peninsular española</span>
-    <div class="awards-gala-divider"></div>
-    <span class="next-label">GALA DE PREMIOS</span>
-    <strong>17 DICIEMBRE · 22:00</strong>
-    <span class="awards-date-note">¡Nos vemos en directo!</span>
+  <aside class="hero-next-race awards-countdown" aria-label="Cuenta atrás para la próxima sesión de Superconstructores">
+    <span class="next-label">SUPERCONSTRUCTORES · PRÓXIMA SESIÓN</span>
+    <strong id="hero-next-round"></strong>
+    <span class="next-info" id="hero-next-division"></span>
+    <div class="next-countdown" id="hero-next-countdown"></div>
   </aside>
 </section>
 
