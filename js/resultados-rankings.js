@@ -22,7 +22,7 @@
 
     async function loadSession(division, round, type) {
         const suffix = type === 'sprint' ? '_sprint' : '';
-        const path = `data/${division}_r${round}${suffix}.json`;
+        const path = division === "superconstructors" && /^q[123]$/.test(type) ? `data/superconstructors_qr1_${type}.json` : `data/${division}_r${round}${suffix}.json`;
 
         if (!cache.has(path)) {
             cache.set(

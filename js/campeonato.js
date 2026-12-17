@@ -277,7 +277,7 @@ document.addEventListener("DOMContentLoaded", () => {
         championshipTableHeader.innerHTML = `
             <span>POS</span>
             <span>ESCUDERÍA</span>
-            <span>HYPERDRIVE · ACADEMY</span>
+            <span>HYPERDRIVE · ACADEMY · TEXAS</span>
             <span>PUNTOS</span>
         `;
 
@@ -1148,7 +1148,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // SUPERCONSTRUCTORES
     // ========================================
 
-    function buildSuperconstructors() {
+    let texasSessions = [];
+
+    function buildSuperconstructors(includeTexas = true) {
 
         const combined =
             new Map();
@@ -1202,6 +1204,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                                     academyPoints:
                                         0,
+
+                                    texasPoints: 0,
 
                                     teamInfo:
                                         team.teamInfo ||
@@ -1262,6 +1266,21 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         );
 
+
+        if (includeTexas) {
+            for (const session of texasSessions) {
+                for (const driver of session?.session?.drivers || []) {
+                    const team = driver.team;
+                    if (!team?.name) continue;
+                    const key = team.uniqueId ? `id:${normalizeKey(team.uniqueId)}` : `name:${normalizeKey(team.name)}`;
+                    const existing = combined.get(key) || [...combined.values()].find(t => normalizeKey(t.teamName) === normalizeKey(team.name));
+                    if (!existing) continue;
+                    const points = toPoints(driver.teamPoints);
+                    existing.texasPoints += points;
+                    existing.points += points;
+                }
+            }
+        }
 
         return Array.from(
             combined.values()
@@ -1413,7 +1432,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const lastGlobalRound = Math.max(
                 latestRound("hyperdrive"), latestRound("academy")
             );
-            if (lastGlobalRound > 1) {
+            if (texasSessions.length) {
+                const beforeTexas = buildSuperconstructors(false);
+                const key = team => team.teamInfo?.uniqueId ? `id:${normalizeKey(team.teamInfo.uniqueId)}` : `name:${normalizeKey(team.teamName)}`;
+                championshipData.superconstructors = addPositionChanges(championshipData.superconstructors, beforeTexas, key);
+            } else if (lastGlobalRound > 1) {
                 const currentConstructors = {
                     hyperdrive: championshipData.hyperdrive.constructors,
                     academy: championshipData.academy.constructors
@@ -1723,7 +1746,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
                         const breakdown =
-                            `HYP ${formatPoints(team.hyperdrivePoints)} · ACA ${formatPoints(team.academyPoints)}`;
+                            `HYP ${formatPoints(team.hyperdrivePoints)} · ACA ${formatPoints(team.academyPoints)} · TEX ${formatPoints(team.texasPoints)}`;
 
 
                         return `
@@ -1750,7 +1773,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
                                     <span class="championship-name">
-                                        ${escapeHTML(team.teamName)}
+                                        ${escapeHTML(team.teamName)} <small class="championship-texas-mobile">TEX ${escapeHTML(formatPoints(team.texasPoints))}</small>
                                     </span>
                                     ${positionChangeHTML(team.positionChange)}
 
@@ -1956,6 +1979,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Consultar la alineación vigente antes de crear el Mundial de Pilotos.
             await window.HyperdriveCurrentRoster?.load().catch(() => null);
+            texasSessions = (await Promise.all([fetchOptionalJSON("data/superconstructors_r1.json"), fetchOptionalJSON("data/superconstructors_qr1_q3.json")])).filter(Boolean);
             calculateChampionships();
             attachPositionChanges();
 

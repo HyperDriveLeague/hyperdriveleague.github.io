@@ -1,0 +1,20 @@
+/* Superconstructores: tables and recorded lap data use the existing results palette. */
+.texas-note { margin: 0.9rem 1rem; color: #b7b7b7; font-size: .82rem; line-height: 1.5; }
+.texas-table-scroll { width: 100%; overflow-x: auto; }
+.texas-table { width: 100%; border-collapse: collapse; color: #eee; font-size: .8rem; font-variant-numeric: tabular-nums; min-width: 550px; }
+.texas-table th, .texas-table td { border-bottom: 1px solid rgba(255,255,255,.09); text-align: left; padding: 10px 12px; vertical-align: top; white-space: nowrap; }
+.texas-table th { color: #aaa; text-transform: uppercase; font-size: .67rem; letter-spacing: .04em; }
+.texas-table tr.texas-fastest td { color: #dc9cff; }
+.texas-qualy-detail summary { color: var(--yellow); cursor: pointer; font-weight: 800; }
+.texas-lap-history { margin: 14px 0 0; max-width: 100%; }
+.texas-lap-history h4 { margin: 0 0 8px; color: #bbb; font-size: .7rem; }
+.texas-lap-history .texas-table-scroll { max-height: 320px; overflow: auto; }
+.texas-qualy-detail[open] { min-width: 560px; }
+.texas-lap-history .texas-table { font-size: .74rem; }
+.texas-lap-history .texas-table th { position: sticky; top: 0; background: #17181a; }
+@media (max-width: 650px) {
+    .results-page-tabs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .results-page-tab[data-results-page-division="superconstructors"] { grid-column: 1 / -1; }
+    .texas-note { margin: 0.6rem; }
+    .texas-table td, .texas-table th { padding: 9px 10px; }
+}

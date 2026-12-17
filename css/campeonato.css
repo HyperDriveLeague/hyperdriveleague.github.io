@@ -857,3 +857,6 @@
     .championship-points { gap: 4px; }
     .championship-gap { font-size: 0.56rem; }
 }
+
+.championship-texas-mobile { display: none; }
+@media (max-width: 768px) { .championship-texas-mobile { display: block; font-size: .65rem; color: #aaa; font-weight: 600; margin-top: 4px; } }

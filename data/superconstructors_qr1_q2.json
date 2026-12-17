@@ -1,0 +1,1102 @@
+{
+  "metadata": {
+    "formatVersion": 1,
+    "exportType": "Session",
+    "sourceApplication": "Racing League Tools (UDP dump)",
+    "leagueName": "HyperDrive",
+    "competition": "Superconstructores",
+    "pointsMultiplier": 2,
+    "classificationSource": "SessionHistory + final LapData (no final classification packet)",
+    "provisional": false
+  },
+  "season": {
+    "seasonName": "Season 8",
+    "championshipName": "Superconstructores",
+    "totalRounds": 1,
+    "completedRounds": 1
+  },
+  "event": {
+    "round": 1,
+    "eventDate": "2026-12-15",
+    "racesCount": 1,
+    "qualificationsCount": 3,
+    "track": {
+      "trackName": "Texas",
+      "country": "United States",
+      "turnsCount": 20
+    }
+  },
+  "session": {
+    "sessionInfo": {
+      "sessionId": "52b38b4ad3199a87",
+      "sessionType": "Qualification",
+      "sessionCaption": "Q2",
+      "completedStatus": "Completed",
+      "driversCount": 16,
+      "sessionPosition": 1,
+      "airTemperature": 21,
+      "trackTemperature": 27,
+      "weatherType": "LightCloud"
+    },
+    "fastestLap": {
+      "driverName": "DiabloRojo",
+      "lapTime": "1:32.466",
+      "lapTimeMs": 92466,
+      "lapNumber": 2,
+      "tyreCompound": null
+    },
+    "drivers": [
+      {
+        "driverName": "DiabloRojo",
+        "driverInfo": {
+          "displayName": "DiabloRojo",
+          "raceNumber": "15"
+        },
+        "team": {
+          "name": "Cadillac",
+          "uniqueId": "cadillac.2026",
+          "fullName": "Cadillac Formula One Team",
+          "abbreviation": "CAD",
+          "primaryColor": "#FF001E5F",
+          "secondaryColor": "#FFFFFFFF",
+          "country": "United States Of America"
+        },
+        "position": 1,
+        "classificationPosition": 1,
+        "lapsCompleted": 2,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:33.003",
+            "lapTimeMs": 93003,
+            "sector1Time": "25.271",
+            "sector1TimeMs": 25271,
+            "sector2Time": "37.041",
+            "sector2TimeMs": 37041,
+            "sector3Time": "30.690",
+            "sector3TimeMs": 30690,
+            "isValid": true,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 2,
+            "lapTime": "1:32.466",
+            "lapTimeMs": 92466,
+            "sector1Time": "25.242",
+            "sector1TimeMs": 25242,
+            "sector2Time": "36.723",
+            "sector2TimeMs": 36723,
+            "sector3Time": "30.500",
+            "sector3TimeMs": 30500,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": true
+          }
+        ],
+        "fastestLapTime": "1:32.466",
+        "fastestLapTimeMs": 92466,
+        "fastestLapNumber": 2,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 0,
+        "gap": "0",
+        "totalTime": "1:32.466"
+      },
+      {
+        "driverName": "Sergi",
+        "driverInfo": {
+          "displayName": "Sergi",
+          "raceNumber": "94"
+        },
+        "team": {
+          "name": "Alpine",
+          "uniqueId": "alpine.2026",
+          "fullName": "BWT Alpine F1 Team",
+          "abbreviation": "ALP",
+          "primaryColor": "#FF0093CC",
+          "secondaryColor": "#FFFF87BC",
+          "country": "France"
+        },
+        "position": 2,
+        "classificationPosition": 2,
+        "lapsCompleted": 1,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:32.477",
+            "lapTimeMs": 92477,
+            "sector1Time": "25.146",
+            "sector1TimeMs": 25146,
+            "sector2Time": "36.621",
+            "sector2TimeMs": 36621,
+            "sector3Time": "30.710",
+            "sector3TimeMs": 30710,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:32.477",
+        "fastestLapTimeMs": 92477,
+        "fastestLapNumber": 1,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 11,
+        "gap": "+0.011",
+        "totalTime": "1:32.477"
+      },
+      {
+        "driverName": "Iker",
+        "driverInfo": {
+          "displayName": "Iker",
+          "raceNumber": "39"
+        },
+        "team": {
+          "name": "Racing Bulls",
+          "uniqueId": "racing.bulls.2026",
+          "fullName": "Visa Cash App Racing Bulls F1 Team",
+          "abbreviation": "VRB",
+          "primaryColor": "#FF6692FF",
+          "secondaryColor": "#FFFFFFFF",
+          "country": "Italy"
+        },
+        "position": 3,
+        "classificationPosition": 3,
+        "lapsCompleted": 4,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:33.832",
+            "lapTimeMs": 93832,
+            "sector1Time": "25.345",
+            "sector1TimeMs": 25345,
+            "sector2Time": "37.131",
+            "sector2TimeMs": 37131,
+            "sector3Time": "31.356",
+            "sector3TimeMs": 31356,
+            "isValid": true,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 2,
+            "lapTime": "1:40.798",
+            "lapTimeMs": 100798,
+            "sector1Time": "27.661",
+            "sector1TimeMs": 27661,
+            "sector2Time": "39.970",
+            "sector2TimeMs": 39970,
+            "sector3Time": "33.167",
+            "sector3TimeMs": 33167,
+            "isValid": false,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 3,
+            "lapTime": "1:32.519",
+            "lapTimeMs": 92519,
+            "sector1Time": "25.200",
+            "sector1TimeMs": 25200,
+            "sector2Time": "36.705",
+            "sector2TimeMs": 36705,
+            "sector3Time": "30.613",
+            "sector3TimeMs": 30613,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 4,
+            "lapTime": "1:48.103",
+            "lapTimeMs": 108103,
+            "sector1Time": "27.171",
+            "sector1TimeMs": 27171,
+            "sector2Time": "37.286",
+            "sector2TimeMs": 37286,
+            "sector3Time": "43.645",
+            "sector3TimeMs": 43645,
+            "isValid": true,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:32.519",
+        "fastestLapTimeMs": 92519,
+        "fastestLapNumber": 3,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 53,
+        "gap": "+0.053",
+        "totalTime": "1:32.519"
+      },
+      {
+        "driverName": "Raul",
+        "driverInfo": {
+          "displayName": "Raul",
+          "raceNumber": "96"
+        },
+        "team": {
+          "name": "Red Bull",
+          "uniqueId": "red.bull.2026",
+          "fullName": "Oracle Red Bull Racing",
+          "abbreviation": "RB",
+          "primaryColor": "#FF3671C6",
+          "secondaryColor": "#FFE00008",
+          "country": "Austria"
+        },
+        "position": 4,
+        "classificationPosition": 4,
+        "lapsCompleted": 1,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:32.530",
+            "lapTimeMs": 92530,
+            "sector1Time": "25.205",
+            "sector1TimeMs": 25205,
+            "sector2Time": "36.750",
+            "sector2TimeMs": 36750,
+            "sector3Time": "30.574",
+            "sector3TimeMs": 30574,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:32.530",
+        "fastestLapTimeMs": 92530,
+        "fastestLapNumber": 1,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 64,
+        "gap": "+0.064",
+        "totalTime": "1:32.530"
+      },
+      {
+        "driverName": "Lewton",
+        "driverInfo": {
+          "displayName": "Lewton",
+          "raceNumber": "9"
+        },
+        "team": {
+          "name": "Mercedes",
+          "uniqueId": "mercedes.2026",
+          "fullName": "Mercedes-AMG Petronas F1 Team",
+          "abbreviation": "MER",
+          "primaryColor": "#FF27F4D2",
+          "secondaryColor": "#FFA3A3A3",
+          "country": "Germany"
+        },
+        "position": 5,
+        "classificationPosition": 5,
+        "lapsCompleted": 5,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:36.559",
+            "lapTimeMs": 96559,
+            "sector1Time": "25.545",
+            "sector1TimeMs": 25545,
+            "sector2Time": "36.941",
+            "sector2TimeMs": 36941,
+            "sector3Time": "34.072",
+            "sector3TimeMs": 34072,
+            "isValid": false,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 2,
+            "lapTime": "1:33.617",
+            "lapTimeMs": 93617,
+            "sector1Time": "25.494",
+            "sector1TimeMs": 25494,
+            "sector2Time": "37.255",
+            "sector2TimeMs": 37255,
+            "sector3Time": "30.868",
+            "sector3TimeMs": 30868,
+            "isValid": true,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 3,
+            "lapTime": "1:46.292",
+            "lapTimeMs": 106292,
+            "sector1Time": "25.197",
+            "sector1TimeMs": 25197,
+            "sector2Time": "36.513",
+            "sector2TimeMs": 36513,
+            "sector3Time": "44.582",
+            "sector3TimeMs": 44582,
+            "isValid": true,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 4,
+            "lapTime": "2:07.507",
+            "lapTimeMs": 127507,
+            "sector1Time": "38.200",
+            "sector1TimeMs": 38200,
+            "sector2Time": "50.309",
+            "sector2TimeMs": 50309,
+            "sector3Time": "38.996",
+            "sector3TimeMs": 38996,
+            "isValid": false,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 5,
+            "lapTime": "1:32.631",
+            "lapTimeMs": 92631,
+            "sector1Time": "25.446",
+            "sector1TimeMs": 25446,
+            "sector2Time": "36.508",
+            "sector2TimeMs": 36508,
+            "sector3Time": "30.676",
+            "sector3TimeMs": 30676,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:32.631",
+        "fastestLapTimeMs": 92631,
+        "fastestLapNumber": 5,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 165,
+        "gap": "+0.165",
+        "totalTime": "1:32.631"
+      },
+      {
+        "driverName": "Ironser",
+        "driverInfo": {
+          "displayName": "Ironser",
+          "raceNumber": "29"
+        },
+        "team": {
+          "name": "Cadillac",
+          "uniqueId": "cadillac.2026",
+          "fullName": "Cadillac Formula One Team",
+          "abbreviation": "CAD",
+          "primaryColor": "#FF001E5F",
+          "secondaryColor": "#FFFFFFFF",
+          "country": "United States Of America"
+        },
+        "position": 6,
+        "classificationPosition": 6,
+        "lapsCompleted": 2,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:33.218",
+            "lapTimeMs": 93218,
+            "sector1Time": "25.533",
+            "sector1TimeMs": 25533,
+            "sector2Time": "36.977",
+            "sector2TimeMs": 36977,
+            "sector3Time": "30.707",
+            "sector3TimeMs": 30707,
+            "isValid": true,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 2,
+            "lapTime": "1:32.653",
+            "lapTimeMs": 92653,
+            "sector1Time": "25.275",
+            "sector1TimeMs": 25275,
+            "sector2Time": "36.828",
+            "sector2TimeMs": 36828,
+            "sector3Time": "30.549",
+            "sector3TimeMs": 30549,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:32.653",
+        "fastestLapTimeMs": 92653,
+        "fastestLapNumber": 2,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 187,
+        "gap": "+0.187",
+        "totalTime": "1:32.653"
+      },
+      {
+        "driverName": "Matahary",
+        "driverInfo": {
+          "displayName": "Matahary",
+          "raceNumber": "9"
+        },
+        "team": {
+          "name": "Williams",
+          "uniqueId": "williams.2026",
+          "fullName": "Williams Racing",
+          "abbreviation": "WIL",
+          "primaryColor": "#FF64C4FF",
+          "secondaryColor": "#FF0D66D9",
+          "country": "United Kingdom"
+        },
+        "position": 7,
+        "classificationPosition": 7,
+        "lapsCompleted": 1,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:32.746",
+            "lapTimeMs": 92746,
+            "sector1Time": "25.351",
+            "sector1TimeMs": 25351,
+            "sector2Time": "36.884",
+            "sector2TimeMs": 36884,
+            "sector3Time": "30.510",
+            "sector3TimeMs": 30510,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:32.746",
+        "fastestLapTimeMs": 92746,
+        "fastestLapNumber": 1,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 280,
+        "gap": "+0.280",
+        "totalTime": "1:32.746"
+      },
+      {
+        "driverName": "Vrister",
+        "driverInfo": {
+          "displayName": "Vrister",
+          "raceNumber": "28"
+        },
+        "team": {
+          "name": "Ferrari",
+          "uniqueId": "ferrari.2026",
+          "fullName": "Scuderia Ferrari",
+          "abbreviation": "FER",
+          "primaryColor": "#FFE80020",
+          "secondaryColor": "#FFFFF200",
+          "country": "Italy"
+        },
+        "position": 8,
+        "classificationPosition": 8,
+        "lapsCompleted": 2,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:33.887",
+            "lapTimeMs": 93887,
+            "sector1Time": "25.504",
+            "sector1TimeMs": 25504,
+            "sector2Time": "37.248",
+            "sector2TimeMs": 37248,
+            "sector3Time": "31.134",
+            "sector3TimeMs": 31134,
+            "isValid": true,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 2,
+            "lapTime": "1:32.997",
+            "lapTimeMs": 92997,
+            "sector1Time": "25.222",
+            "sector1TimeMs": 25222,
+            "sector2Time": "36.935",
+            "sector2TimeMs": 36935,
+            "sector3Time": "30.840",
+            "sector3TimeMs": 30840,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:32.997",
+        "fastestLapTimeMs": 92997,
+        "fastestLapNumber": 2,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 531,
+        "gap": "+0.531",
+        "totalTime": "1:32.997"
+      },
+      {
+        "driverName": "Kolakao",
+        "driverInfo": {
+          "displayName": "Kolakao",
+          "raceNumber": "93"
+        },
+        "team": {
+          "name": "Haas",
+          "uniqueId": "haas.2026",
+          "fullName": "Haas F1 Team",
+          "abbreviation": "HAS",
+          "primaryColor": "#FFB6BABD",
+          "secondaryColor": "#FF333333",
+          "country": "United States Of America"
+        },
+        "position": 9,
+        "classificationPosition": 9,
+        "lapsCompleted": 2,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:33.400",
+            "lapTimeMs": 93400,
+            "sector1Time": "25.404",
+            "sector1TimeMs": 25404,
+            "sector2Time": "37.112",
+            "sector2TimeMs": 37112,
+            "sector3Time": "30.883",
+            "sector3TimeMs": 30883,
+            "isValid": true,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 2,
+            "lapTime": "1:33.033",
+            "lapTimeMs": 93033,
+            "sector1Time": "25.345",
+            "sector1TimeMs": 25345,
+            "sector2Time": "36.956",
+            "sector2TimeMs": 36956,
+            "sector3Time": "30.731",
+            "sector3TimeMs": 30731,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:33.033",
+        "fastestLapTimeMs": 93033,
+        "fastestLapNumber": 2,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 567,
+        "gap": "+0.567",
+        "totalTime": "1:33.033"
+      },
+      {
+        "driverName": "Ivanition",
+        "driverInfo": {
+          "displayName": "Ivanition",
+          "raceNumber": "2"
+        },
+        "team": {
+          "name": "Haas",
+          "uniqueId": "haas.2026",
+          "fullName": "Haas F1 Team",
+          "abbreviation": "HAS",
+          "primaryColor": "#FFB6BABD",
+          "secondaryColor": "#FF333333",
+          "country": "United States Of America"
+        },
+        "position": 10,
+        "classificationPosition": 10,
+        "lapsCompleted": 3,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:34.070",
+            "lapTimeMs": 94070,
+            "sector1Time": "25.344",
+            "sector1TimeMs": 25344,
+            "sector2Time": "37.357",
+            "sector2TimeMs": 37357,
+            "sector3Time": "31.369",
+            "sector3TimeMs": 31369,
+            "isValid": false,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 2,
+            "lapTime": "1:40.341",
+            "lapTimeMs": 100341,
+            "sector1Time": "28.326",
+            "sector1TimeMs": 28326,
+            "sector2Time": "39.466",
+            "sector2TimeMs": 39466,
+            "sector3Time": "32.548",
+            "sector3TimeMs": 32548,
+            "isValid": true,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 3,
+            "lapTime": "1:33.091",
+            "lapTimeMs": 93091,
+            "sector1Time": "25.249",
+            "sector1TimeMs": 25249,
+            "sector2Time": "36.927",
+            "sector2TimeMs": 36927,
+            "sector3Time": "30.914",
+            "sector3TimeMs": 30914,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:33.091",
+        "fastestLapTimeMs": 93091,
+        "fastestLapNumber": 3,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 625,
+        "gap": "+0.625",
+        "totalTime": "1:33.091"
+      },
+      {
+        "driverName": "Venegas",
+        "driverInfo": {
+          "displayName": "Venegas",
+          "raceNumber": "9"
+        },
+        "team": {
+          "name": "Audi",
+          "uniqueId": "audi.2026",
+          "fullName": "Audi Formula One Team",
+          "abbreviation": "AUD",
+          "primaryColor": "#FFB4B4B4",
+          "secondaryColor": "#FF232323",
+          "country": "Germany"
+        },
+        "position": 11,
+        "classificationPosition": 11,
+        "lapsCompleted": 2,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:33.311",
+            "lapTimeMs": 93311,
+            "sector1Time": "25.214",
+            "sector1TimeMs": 25214,
+            "sector2Time": "37.158",
+            "sector2TimeMs": 37158,
+            "sector3Time": "30.937",
+            "sector3TimeMs": 30937,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 2,
+            "lapTime": "1:34.586",
+            "lapTimeMs": 94586,
+            "sector1Time": "25.302",
+            "sector1TimeMs": 25302,
+            "sector2Time": "37.235",
+            "sector2TimeMs": 37235,
+            "sector3Time": "32.048",
+            "sector3TimeMs": 32048,
+            "isValid": false,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:33.311",
+        "fastestLapTimeMs": 93311,
+        "fastestLapNumber": 1,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 845,
+        "gap": "+0.845",
+        "totalTime": "1:33.311"
+      },
+      {
+        "driverName": "Imulero",
+        "driverInfo": {
+          "displayName": "Imulero",
+          "raceNumber": "86"
+        },
+        "team": {
+          "name": "Audi",
+          "uniqueId": "audi.2026",
+          "fullName": "Audi Formula One Team",
+          "abbreviation": "AUD",
+          "primaryColor": "#FFB4B4B4",
+          "secondaryColor": "#FF232323",
+          "country": "Germany"
+        },
+        "position": 12,
+        "classificationPosition": 12,
+        "lapsCompleted": 2,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:33.612",
+            "lapTimeMs": 93612,
+            "sector1Time": "25.328",
+            "sector1TimeMs": 25328,
+            "sector2Time": "37.353",
+            "sector2TimeMs": 37353,
+            "sector3Time": "30.929",
+            "sector3TimeMs": 30929,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 2,
+            "lapTime": "1:37.618",
+            "lapTimeMs": 97618,
+            "sector1Time": "25.163",
+            "sector1TimeMs": 25163,
+            "sector2Time": "37.622",
+            "sector2TimeMs": 37622,
+            "sector3Time": "34.833",
+            "sector3TimeMs": 34833,
+            "isValid": true,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:33.612",
+        "fastestLapTimeMs": 93612,
+        "fastestLapNumber": 1,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 1146,
+        "gap": "+1.146",
+        "totalTime": "1:33.612"
+      },
+      {
+        "driverName": "Serginho",
+        "driverInfo": {
+          "displayName": "Serginho",
+          "raceNumber": "21"
+        },
+        "team": {
+          "name": "Racing Bulls",
+          "uniqueId": "racing.bulls.2026",
+          "fullName": "Visa Cash App Racing Bulls F1 Team",
+          "abbreviation": "VRB",
+          "primaryColor": "#FF6692FF",
+          "secondaryColor": "#FFFFFFFF",
+          "country": "Italy"
+        },
+        "position": 13,
+        "classificationPosition": 13,
+        "lapsCompleted": 2,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:34.038",
+            "lapTimeMs": 94038,
+            "sector1Time": "25.600",
+            "sector1TimeMs": 25600,
+            "sector2Time": "37.198",
+            "sector2TimeMs": 37198,
+            "sector3Time": "31.239",
+            "sector3TimeMs": 31239,
+            "isValid": true,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 2,
+            "lapTime": "1:33.684",
+            "lapTimeMs": 93684,
+            "sector1Time": "25.425",
+            "sector1TimeMs": 25425,
+            "sector2Time": "37.010",
+            "sector2TimeMs": 37010,
+            "sector3Time": "31.248",
+            "sector3TimeMs": 31248,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:33.684",
+        "fastestLapTimeMs": 93684,
+        "fastestLapNumber": 2,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 1218,
+        "gap": "+1.218",
+        "totalTime": "1:33.684"
+      },
+      {
+        "driverName": "Eriknight",
+        "driverInfo": {
+          "displayName": "Eriknight",
+          "raceNumber": "98"
+        },
+        "team": {
+          "name": "Mercedes",
+          "uniqueId": "mercedes.2026",
+          "fullName": "Mercedes-AMG Petronas F1 Team",
+          "abbreviation": "MER",
+          "primaryColor": "#FF27F4D2",
+          "secondaryColor": "#FFA3A3A3",
+          "country": "Germany"
+        },
+        "position": 14,
+        "classificationPosition": 14,
+        "lapsCompleted": 3,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:35.426",
+            "lapTimeMs": 95426,
+            "sector1Time": "26.571",
+            "sector1TimeMs": 26571,
+            "sector2Time": "37.522",
+            "sector2TimeMs": 37522,
+            "sector3Time": "31.332",
+            "sector3TimeMs": 31332,
+            "isValid": false,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 2,
+            "lapTime": "1:34.243",
+            "lapTimeMs": 94243,
+            "sector1Time": "25.559",
+            "sector1TimeMs": 25559,
+            "sector2Time": "37.622",
+            "sector2TimeMs": 37622,
+            "sector3Time": "31.061",
+            "sector3TimeMs": 31061,
+            "isValid": true,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 3,
+            "lapTime": "1:33.687",
+            "lapTimeMs": 93687,
+            "sector1Time": "25.470",
+            "sector1TimeMs": 25470,
+            "sector2Time": "37.366",
+            "sector2TimeMs": 37366,
+            "sector3Time": "30.849",
+            "sector3TimeMs": 30849,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:33.687",
+        "fastestLapTimeMs": 93687,
+        "fastestLapNumber": 3,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 1221,
+        "gap": "+1.221",
+        "totalTime": "1:33.687"
+      },
+      {
+        "driverName": "Sebitas",
+        "driverInfo": {
+          "displayName": "Sebitas",
+          "raceNumber": "8"
+        },
+        "team": {
+          "name": "Williams",
+          "uniqueId": "williams.2026",
+          "fullName": "Williams Racing",
+          "abbreviation": "WIL",
+          "primaryColor": "#FF64C4FF",
+          "secondaryColor": "#FF0D66D9",
+          "country": "United Kingdom"
+        },
+        "position": 15,
+        "classificationPosition": 15,
+        "lapsCompleted": 3,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:34.292",
+            "lapTimeMs": 94292,
+            "sector1Time": "25.789",
+            "sector1TimeMs": 25789,
+            "sector2Time": "37.300",
+            "sector2TimeMs": 37300,
+            "sector3Time": "31.202",
+            "sector3TimeMs": 31202,
+            "isValid": true,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 2,
+            "lapTime": "1:39.193",
+            "lapTimeMs": 99193,
+            "sector1Time": "25.797",
+            "sector1TimeMs": 25797,
+            "sector2Time": "40.744",
+            "sector2TimeMs": 40744,
+            "sector3Time": "32.652",
+            "sector3TimeMs": 32652,
+            "isValid": false,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 3,
+            "lapTime": "1:33.738",
+            "lapTimeMs": 93738,
+            "sector1Time": "25.709",
+            "sector1TimeMs": 25709,
+            "sector2Time": "37.134",
+            "sector2TimeMs": 37134,
+            "sector3Time": "30.894",
+            "sector3TimeMs": 30894,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:33.738",
+        "fastestLapTimeMs": 93738,
+        "fastestLapNumber": 3,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 1272,
+        "gap": "+1.272",
+        "totalTime": "1:33.738"
+      },
+      {
+        "driverName": "GranBoss",
+        "driverInfo": {
+          "displayName": "GranBoss",
+          "raceNumber": "25"
+        },
+        "team": {
+          "name": "Red Bull",
+          "uniqueId": "red.bull.2026",
+          "fullName": "Oracle Red Bull Racing",
+          "abbreviation": "RB",
+          "primaryColor": "#FF3671C6",
+          "secondaryColor": "#FFE00008",
+          "country": "Austria"
+        },
+        "position": 16,
+        "classificationPosition": 16,
+        "lapsCompleted": 2,
+        "laps": [
+          {
+            "lapNumber": 1,
+            "lapTime": "1:34.956",
+            "lapTimeMs": 94956,
+            "sector1Time": "25.846",
+            "sector1TimeMs": 25846,
+            "sector2Time": "37.532",
+            "sector2TimeMs": 37532,
+            "sector3Time": "31.577",
+            "sector3TimeMs": 31577,
+            "isValid": true,
+            "isPersonalBest": false,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          },
+          {
+            "lapNumber": 2,
+            "lapTime": "1:33.791",
+            "lapTimeMs": 93791,
+            "sector1Time": "25.541",
+            "sector1TimeMs": 25541,
+            "sector2Time": "37.216",
+            "sector2TimeMs": 37216,
+            "sector3Time": "31.033",
+            "sector3TimeMs": 31033,
+            "isValid": true,
+            "isPersonalBest": true,
+            "tyreCompound": null,
+            "isSessionFastest": false
+          }
+        ],
+        "fastestLapTime": "1:33.791",
+        "fastestLapTimeMs": 93791,
+        "fastestLapNumber": 2,
+        "fastestLapTyreCompound": null,
+        "status": "Finished",
+        "driverPoints": "0",
+        "teamPoints": "0",
+        "gapMs": 1325,
+        "gap": "+1.325",
+        "totalTime": "1:33.791"
+      }
+    ]
+  }
+}

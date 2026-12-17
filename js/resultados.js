@@ -7,14 +7,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const TOTAL_ROUNDS = 12;
     // R9: parrilla aleatoria, sin sesión de clasificación.
     const ROUNDS_WITHOUT_QUALY = new Set([9]);
-    const DIVISIONS = ["hyperdrive", "academy"];
+    const DIVISIONS = ["hyperdrive", "academy", "superconstructors"];
 
     const resultsList = document.getElementById("results-page-list");
     const resultsTabs = document.querySelectorAll(".results-page-tab");
 
     const resultsData = {
         hyperdrive: [],
-        academy: []
+        academy: [],
+        superconstructors: []
     };
 
     let activeDivision = "hyperdrive";
@@ -618,6 +619,9 @@ document.addEventListener("DOMContentLoaded", () => {
                                 ?.rating ??
                             null,
 
+                        lapHistory: data?.metadata?.competition === "Superconstructores" ? driver.laps || [] : [],
+                        classificationNote: driver.classificationNote || null,
+                        speedTrapMax: driver.raceDetails?.speedTrapMax ?? null,
                         stints:
                             Array.isArray(
                                 driver.stints
@@ -635,9 +639,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 type,
 
             label:
-                type === "sprint"
-                    ? "SPRINT"
-                    : "CARRERA",
+                type === "sprint" ? "SPRINT" : /^q[123]$/.test(type) ? type.toUpperCase() : "CARRERA",
 
             roundNumber:
                 roundNumber,
@@ -800,6 +802,15 @@ document.addEventListener("DOMContentLoaded", () => {
     async function loadDivision(
         division
     ) {
+        if (division === "superconstructors") {
+            const [q1,q2,q3,race] = await Promise.all([1,2,3].map(n => fetchOptionalJSON(`data/superconstructors_qr1_q${n}.json`)).concat(fetchOptionalJSON("data/superconstructors_r1.json")));
+            if (isValidSessionFile(race)) {
+                const sessions = [buildSessionFromFile(race,"race",1,q3), ...[q1,q2,q3].map((q,i) => buildSessionFromFile(q,`q${i+1}`,1))].filter(Boolean);
+                resultsData[division] = [{roundNumber:1, eventName:"Texas", eventDate:"2026-12-16", special:true, sessions}];
+            }
+            if (activeDivision === division) renderResults(division);
+            return;
+        }
         const promises = [];
 
         for (
@@ -1146,6 +1157,20 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
+    function renderTexasLapHistory(laps) {
+        if (!Array.isArray(laps) || !laps.length) return "";
+        return `<div class="texas-lap-history"><h4>HISTORIAL DE VUELTAS</h4>
+        <div class="texas-table-scroll"><table class="texas-table"><thead><tr><th>Vuelta</th><th>Tiempo</th><th>S1</th><th>S2</th><th>S3</th><th>Neumático</th><th>Validez</th></tr></thead>
+        <tbody>${laps.map(l => `<tr class="${l.isSessionFastest ? "texas-fastest" : ""}"><td>${escapeHTML(l.lapNumber)}</td><td>${escapeHTML(l.lapTime || "—")}</td><td>${escapeHTML(l.sector1Time || "—")}</td><td>${escapeHTML(l.sector2Time || "—")}</td><td>${escapeHTML(l.sector3Time || "—")}</td><td>${escapeHTML(l.tyreCompound ? formatTyre(l.tyreCompound) : "—")}</td><td>${l.isValid ? "Válida" : "Invalidada"}</td></tr>`).join("")}</tbody></table></div></div>`;
+    }
+
+    function renderTexasQualification(session) {
+        return `<section class="results-session-details" data-session-type="${escapeHTML(session.type)}"><div class="results-full-title"><h3>CLASIFICACIÓN ${escapeHTML(session.label)}</h3><span>15 DIC · ${session.results.length} PILOTOS</span></div>
+        ${session.type === "q2" ? '<p class="texas-note">Clasificación reconstruida con posiciones finales e historial de vueltas; el dump no contiene el paquete de clasificación final.</p>' : ''}
+        <div class="texas-table-scroll"><table class="texas-table texas-qualy"><thead><tr><th>POS</th><th>PILOTO</th><th>ESCUDERÍA</th><th>MEJOR VUELTA</th><th>GAP</th><th>PTS</th><th>DATOS</th></tr></thead><tbody>
+        ${session.results.map(r => `<tr class="${r.isFastestLap ? "texas-fastest" : ""}"><td>${escapeHTML(r.position)}</td><td><strong>${escapeHTML(r.driverName)}</strong></td><td>${escapeHTML(r.teamName)}</td><td>${escapeHTML(r.fastestLapTime || "—")}</td><td>${escapeHTML(r.gap === "0" ? "—" : r.gap || "—")}</td><td>${escapeHTML(formatPoints(r.points))}</td><td>${r.lapHistory?.length ? `<details class="texas-qualy-detail"><summary>Vueltas</summary>${renderTexasLapHistory(r.lapHistory)}</details>` : "—"}</td></tr>`).join("")}</tbody></table></div></section>`;
+    }
+
     function renderDriverExtra(result) {
         const fastestLapText =
             result.fastestLapTime
@@ -1164,7 +1189,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 : "—";
 
         const maxSpeedText =
-            result.maxSpeed !== null
+            result.speedTrapMax !== null ? `${result.speedTrapMax} km/h (trampa de velocidad)` : result.maxSpeed !== null
                 ? `${result.maxSpeed} km/h`
                 : "—";
 
@@ -1335,6 +1360,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
 
                 </div>
+                ${result.classificationNote ? `<p class="texas-note">${escapeHTML(result.classificationNote)}</p>` : ""}
+                ${renderTexasLapHistory(result.lapHistory)}
 
             </div>
         `;
@@ -1680,6 +1707,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderSessionDetails(session) {
+        if (/^q[123]$/.test(session.type)) return renderTexasQualification(session);
         return `
             <section
                 class="results-session-details"
@@ -1725,7 +1753,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
 
         const tag =
-            hasSprint
+            round.special ? "PROVISIONAL · PUNTOS DOBLES" : hasSprint
                 ? "SPRINT + CARRERA"
                 : "DATOS COMPLETOS";
 
@@ -1738,7 +1766,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="results-round-header">
 
                     <span class="results-round-number">
-                        RONDA ${escapeHTML(round.roundNumber)}
+                        ${round.special ? "EVENTO ESPECIAL" : `RONDA ${escapeHTML(round.roundNumber)}`}
                     </span>
 
 
@@ -1749,7 +1777,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         </h2>
 
                         <span>
-                            ${escapeHTML(date)}
+                            ${escapeHTML(round.special ? "15–16 DIC 2026" : date)}
                         </span>
 
                     </div>
@@ -1764,6 +1792,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 ${
                     round.sessions
+                        .filter(session => !round.special || session.type === "race")
                         .map(
                             renderSessionPreview
                         )
@@ -1771,6 +1800,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
 
+                ${round.special ? `<p class="texas-note">Carrera al 100 % · 56 vueltas · clasificación completa Q1/Q2/Q3. Resultado provisional, a la espera de las reclamaciones. GranBoss corregido a P13 por error del juego.</p>` : ""}
                 <div class="results-round-footer">
 
                     <button

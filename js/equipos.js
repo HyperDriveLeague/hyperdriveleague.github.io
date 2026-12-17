@@ -63,6 +63,7 @@ document.addEventListener(
 
 
         const raceSessions = [];
+        const qualifyingSessions = [];
 
 
 
@@ -823,6 +824,12 @@ document.addEventListener(
                         round++
                     ) {
 
+                        for (const suffix of ["", "_sprint"]) {
+                            requests.push(fetchJSON(`data/${division}_qr${round}${suffix}.json`).then(data => {
+                                if (data && isValidRaceFile(data)) qualifyingSessions.push(window.HyperDriveRoundSix?.normalizeFile(data,division,round,'qualy') || data);
+                            }));
+                        }
+
                         requests.push(
 
                             fetchJSON(
@@ -1512,7 +1519,7 @@ document.addEventListener(
 
 
         function calculateTeamStats(
-            teams
+            teams, texasSessions = []
         ) {
 
             const stats =
@@ -1608,23 +1615,7 @@ document.addEventListener(
                                 );
 
 
-                            const poleBonus =
-                                (
-                                    isMainRace &&
-                                    Number(
-                                        driver
-                                            .gridPosition
-                                    ) === 1
-                                )
-                                    ? 1
-                                    : 0;
-
-
-                            team.points +=
-                                basePoints +
-                                poleBonus;
-
-
+                            team.points += basePoints;
 
                             // ============================
                             // EL RESTO SOLO CARRERA PRINCIPAL
@@ -1741,6 +1732,21 @@ document.addEventListener(
             // CLASIFICACIÓN SUPERCONSTRUCTORES
             // ========================================
 
+            // Use the same actual qualifying exports as the championship page.
+            for (const session of qualifyingSessions) {
+                for (const driver of session?.session?.drivers || []) {
+                    if (driver?.team?.name) ensureTeamStats(stats, driver.team.name).points += toNumber(driver.driverPoints);
+                }
+            }
+            for (const session of texasSessions) {
+                for (const driver of session?.session?.drivers || []) {
+                    if (!driver?.team?.name) continue;
+                    const team = ensureTeamStats(stats, driver.team.name);
+                    const points = toNumber(driver.teamPoints);
+                    team.texasPoints = (team.texasPoints || 0) + points;
+                    team.points += points;
+                }
+            }
             const ordered =
                 Array.from(
                     stats.values()
@@ -2685,10 +2691,8 @@ document.addEventListener(
                 // ESTADÍSTICAS
                 // ========================================
 
-                const teamStats =
-                    calculateTeamStats(
-                        teams
-                    );
+                const texasSessions = await Promise.all([fetchJSON("data/superconstructors_r1.json"), fetchJSON("data/superconstructors_qr1_q3.json")]);
+                const teamStats = calculateTeamStats(teams, texasSessions);
 
 
 
