@@ -58,8 +58,8 @@
   }
 
   function renderManagement(finance, roster, sponsors, account) {
-    const cap = Number(finance.salary_cap_m || account.salary_cap_m || 500);
-    const contracts = Number(finance.active_contract_value_m || 0);
+    const cap = Number(finance.planning_salary_cap_m || finance.salary_cap_m || account.salary_cap_m || 500);
+    const contracts = Number(finance.planning_active_contract_value_m ?? finance.active_contract_value_m ?? 0);
     const available = cap - contracts;
     const usage = cap > 0 ? (contracts / cap) * 100 : 0;
     const pending = sponsors.filter(item => !item.is_completed);
@@ -110,29 +110,30 @@
     });
   }
 
-  function renderContracts(items, terms = []) {
+  function renderContracts(items, terms = [], year = config.currentSeason) {
     const body = document.getElementById('contractsBody');
     body.innerHTML = '';
     if (!items.length) {
-      body.innerHTML = '<tr><td colspan="4">No hay contratos activos.</td></tr>';
+      body.innerHTML = '<tr><td colspan="5">No hay contratos activos.</td></tr>';
       return;
     }
     const termById = new Map(terms.map(t => [t.contract_id, t]));
     items.forEach(item => {
       const driver = item.drivers || {};
       const t = termById.get(item.id);
-      const year = config.currentSeason;
-      if (t && Number(t.end_half) < 2 * year) return;
+      if (t && (Number(t.end_half) < 2 * year || Number(t.start_half) > 2 * year + 1)) return;
+      if (!t && year > config.currentSeason) return;
+      const capValue = t ? (t.periods || []).reduce((sum,p) => [2 * year, 2 * year + 1].includes(Number(p.half)) ? sum + Number(p.amount || 0) : sum, 0) : Number(item.driver_value_m || 0);
       const remaining = t ? 'Hasta T' + Math.floor(t.end_half / 2) + (t.end_half % 2 === 0 ? ' · mitad' : ' · final') :
         (item.contract_end_label || (item.half_seasons_remaining == null ? 'Por definir' : item.half_seasons_remaining + ' medias temporadas'));
       const currentBase = t ? (t.periods || []).reduce((sum,p) => Number(p.half) >= 2 * year ? sum + Number(p.amount || 0) : sum, 0) : Number(item.driver_value_m || 0);
       const clause = t ? currentBase * 1.5 : item.buyout_clause_m;
       const paid = t ? t.paid_total_m : item.driver_value_m;
       const row = document.createElement('tr');
-      row.innerHTML = `<td><strong>#${driver.race_number ?? '--'} ${driver.nickname || 'Piloto'}</strong></td><td>${money(paid)} M</td><td>${clause == null ? '—' : `${money(clause)} M`}</td><td>${remaining}</td>`;
+      row.innerHTML = `<td><strong>#${driver.race_number ?? '--'} ${driver.nickname || 'Piloto'}</strong></td><td>${money(paid)} M</td><td>${money(capValue)} M</td><td>${clause == null ? '—' : `${money(clause)} M`}</td><td>${remaining}</td>`;
       body.appendChild(row);
     });
-    if (!body.children.length) body.innerHTML = '<tr><td colspan="4">No hay contratos vigentes en esta temporada.</td></tr>';
+    if (!body.children.length) body.innerHTML = '<tr><td colspan="5">No hay contratos vigentes en esta temporada.</td></tr>';
   }
 
   function setSponsorReviewMessage(text = '', type = '') {
@@ -349,24 +350,30 @@
     document.getElementById('totalIncome').textContent = money(finance.total_income_m);
     document.getElementById('totalExpense').textContent = money(finance.total_expense_m);
     document.getElementById('seasonProfit').textContent = money(finance.season_profit_m);
-    document.getElementById('contractValue').textContent = `${money(finance.active_contract_value_m)} M`;
-    document.getElementById('salaryCap').textContent = `${money(finance.salary_cap_m || account.salary_cap_m)} M`;
+    document.getElementById('contractValue').textContent = `${money(finance.planning_active_contract_value_m ?? finance.active_contract_value_m)} M`;
+    document.getElementById('salaryCap').textContent = `${money(finance.planning_salary_cap_m || finance.salary_cap_m || account.salary_cap_m)} M`;
     document.getElementById('pendingSponsors').textContent = money(finance.pending_sponsor_reward_m);
     document.getElementById('fairPlayCharge').textContent = `${money(finance.fair_play_charge_m)} M`;
     document.getElementById('luxuryTax').textContent = `${money(finance.luxury_tax_m)} M`;
 
-    const cap = Number(finance.salary_cap_m || account.salary_cap_m || 500);
-    const contracts = Number(finance.active_contract_value_m || 0);
+    const cap = Number(finance.planning_salary_cap_m || finance.salary_cap_m || account.salary_cap_m || 500);
+    const contracts = Number(finance.planning_active_contract_value_m ?? finance.active_contract_value_m ?? 0);
     const percent = Math.max(0, Math.min(100, (contracts / cap) * 100));
     document.getElementById('capMeterFill').style.width = `${percent}%`;
     const available = cap - contracts;
     document.getElementById('capStatus').textContent = available >= 0 ? `${money(available)} M disponibles antes de alcanzar el límite.` : `${money(Math.abs(available))} M por encima del límite.`;
 
+    const capSeason = Number(finance.planning_season_number ?? config.currentSeason);
+    if (document.getElementById('capSeasonLabel')) document.getElementById('capSeasonLabel').textContent = `SALARY CAP T${capSeason}`;
+    if (document.getElementById('capUsageLabel')) document.getElementById('capUsageLabel').textContent = `CAP UTILIZADO T${capSeason}`;
+    if (document.getElementById('capMarginLabel')) document.getElementById('capMarginLabel').textContent = `MARGEN SALARY CAP T${capSeason}`;
+    if (document.getElementById('contractSeasonLabel')) document.getElementById('contractSeasonLabel').textContent = `Contratos vigentes · T${capSeason}`;
+    if (document.getElementById('contractCapLabel')) document.getElementById('contractCapLabel').textContent = `Cap T${capSeason}`;
     renderManagement(finance, roster, sponsors, account);
     const ownerDrivers = new Set((contractsResponse.data || []).filter(c=>c.is_team_principal_contract).map(c=>c.drivers?.id).filter(Boolean));
     renderRoster(roster, 'hyperdrive', 'hyperdriveRoster', ownerDrivers);
     renderRoster(roster, 'academy', 'academyRoster', ownerDrivers);
-    renderContracts((contractsResponse.data || []).filter(c=>!c.is_team_principal_contract), termsResponse.data || []);
+    renderContracts((contractsResponse.data || []).filter(c=>!c.is_team_principal_contract), termsResponse.data || [], capSeason);
     renderSponsors(sponsors, 'hyperdrive', 'hyperdriveSponsors');
     renderSponsors(sponsors, 'academy', 'academySponsors');
     showBankHistory(account.id, transactionsResponse.data || []);
