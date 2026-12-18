@@ -296,7 +296,7 @@
         .from('team_principals')
         .select('team_id, season_number, is_active, teams:team_id(id, name, slug)')
         .eq('user_id', session.user.id)
-        .eq('season_number', config.currentSeason)
+        .eq('season_number', config.rosterSeason ?? config.currentSeason)
         .eq('is_active', true)
         .maybeSingle();
 
@@ -322,7 +322,7 @@
     const accountIds = (allAccounts.data || []).map(item => item.id);
     const [financeResponse, rosterResponse, contractsResponse, termsResponse, sponsorsResponse, transactionsResponse] = await Promise.all([
       client.from('team_financial_summary').select('*').eq('team_account_id', account.id).maybeSingle(),
-      client.from('season_roster').select('division, roster_status, start_round, end_round, drivers:driver_id(id, nickname, race_number)').eq('team_id', teamId).eq('season_number', config.currentSeason).eq('is_active', true),
+      client.from('season_roster').select('division, roster_status, start_round, end_round, drivers:driver_id(id, nickname, race_number)').eq('team_id', teamId).eq('season_number', config.rosterSeason ?? config.currentSeason).eq('is_active', true),
       client.from('driver_contracts').select('id, driver_value_m, buyout_clause_m, half_seasons_remaining, contract_start_label, contract_end_label, status, is_team_principal_contract, drivers:driver_id(id, nickname, race_number)').in('team_account_id', accountIds).eq('status', 'active'),
       client.from('contract_terms').select('contract_id, start_half, end_half, periods, paid_total_m'),
       client.from('team_sponsor_rewards').select('id, division, sponsor_number, name, objective, difficulty, effective_reward_m, is_completed, completed_at, is_active, review_status, review_requested_at').eq('team_account_id', account.id).eq('is_active', true).order('division').order('sponsor_number'),
@@ -371,6 +371,11 @@
     if (document.getElementById('contractCapLabel')) document.getElementById('contractCapLabel').textContent = `Cap T${capSeason}`;
     renderManagement(finance, roster, sponsors, account);
     const ownerDrivers = new Set((contractsResponse.data || []).filter(c=>c.is_team_principal_contract).map(c=>c.drivers?.id).filter(Boolean));
+    const ownerAssignment = await client.from('team_principals').select('user_id').eq('team_id', teamId).eq('season_number', config.rosterSeason ?? config.currentSeason).eq('is_active',true).maybeSingle();
+    if (ownerAssignment.data?.user_id) {
+      const ownerProfile = await client.from('profiles').select('driver_id').eq('id',ownerAssignment.data.user_id).maybeSingle();
+      if (ownerProfile.data?.driver_id) ownerDrivers.add(ownerProfile.data.driver_id);
+    }
     renderRoster(roster, 'hyperdrive', 'hyperdriveRoster', ownerDrivers);
     renderRoster(roster, 'academy', 'academyRoster', ownerDrivers);
     renderContracts((contractsResponse.data || []).filter(c=>!c.is_team_principal_contract), termsResponse.data || [], capSeason);
