@@ -37,7 +37,7 @@
     return false;
   }
 
-  seasonBadge.textContent = `TEMPORADA ${config.currentSeason}`;
+  seasonBadge.textContent = `TEMPORADA ${config.rosterSeason ?? config.currentSeason}`;
 
   const roleNames = { pilot: 'Piloto', team_principal: 'Team Principal', staff: 'Staff', caster: 'Caster', admin: 'Admin' };
   const eventNames = {
@@ -99,7 +99,7 @@
       const [profileResponse, rolesResponse, principalResponse] = await Promise.all([
         client.from('profiles').select('id, display_name, driver_id, drivers:driver_id(id, nickname, race_number, slug, country_code, region)').eq('id', user.id).maybeSingle(),
         client.from('user_roles').select('role').eq('user_id', user.id),
-        client.from('team_principals').select('team_id, season_number, is_active, teams:team_id(id, name, slug)').eq('user_id', user.id).eq('season_number', config.currentSeason).eq('is_active', true).maybeSingle()
+        client.from('team_principals').select('team_id, season_number, is_active, teams:team_id(id, name, slug)').eq('user_id', user.id).eq('season_number', config.rosterSeason ?? config.currentSeason).eq('is_active', true).maybeSingle()
       ]);
 
       if (profileResponse.error) throw profileResponse.error;
@@ -191,7 +191,7 @@
 
     try {
       const [rosterResponse, licenseResponse] = await Promise.all([
-        client.from('season_roster').select('division, roster_status, start_round, end_round, teams:team_id(name, slug)').eq('driver_id', currentDriver.id).eq('season_number', config.currentSeason).eq('is_active', true).maybeSingle(),
+        client.from('season_roster').select('division, roster_status, start_round, end_round, teams:team_id(name, slug)').eq('driver_id', currentDriver.id).eq('season_number', config.rosterSeason ?? config.currentSeason).eq('is_active', true).maybeSingle(),
         client.from('superlicenses').select('id, starting_points, current_points, warning_count, attendance_incident_count, nq_earned_count, nq_served_count, rb_earned_count, rb_served_count, points_lost_since_rb, is_active').eq('driver_id', currentDriver.id).eq('season_number', config.currentSeason).eq('is_active', true).maybeSingle()
       ]);
 
@@ -202,7 +202,7 @@
       const license = licenseResponse.data;
 
       divisionEl.textContent = formatDivision(roster?.division);
-      teamEl.textContent = roster?.teams?.name || 'Sin equipo';
+      teamEl.textContent = roster?.roster_status === 'reserve' ? 'Reserva · Sin equipo' : (roster?.teams?.name || 'Sin equipo');
 
       if (!license) {
         currentEl.textContent = '—';
