@@ -14,7 +14,7 @@
     const [teamsRes,driversRes,rosterRes]=await Promise.all([
       client.from('teams').select('id,name').eq('is_active',true).order('name'),
       client.from('drivers').select('id,nickname,race_number,is_active').eq('is_active',true).order('nickname'),
-      client.rpc('admin_roster_overview',{p_season_number:config.currentSeason})
+      client.rpc('admin_roster_overview',{p_season_number:(config.rosterSeason ?? config.currentSeason)})
     ]);
     const bad=[teamsRes,driversRes,rosterRes].find(r=>r.error); if(bad) throw bad.error;
     teams=teamsRes.data||[]; drivers=driversRes.data||[]; roster=rosterRes.data||[];
@@ -43,7 +43,7 @@
       heading=document.createElement('section');
       heading.id='rosterAdminHeading';
       heading.className='module-section-heading';
-      heading.innerHTML='<div><span class="eyebrow">PILOTOS</span><h2>Gestión de pilotos y alineaciones</h2></div><span class="season-badge">T'+config.currentSeason+'</span>';
+      heading.innerHTML='<div><span class="eyebrow">PILOTOS</span><h2>Gestión de pilotos y alineaciones</h2></div><span class="season-badge">T'+(config.rosterSeason ?? config.currentSeason)+'</span>';
       panel=document.createElement('section');
       panel.id='rosterAdminPanel';
       panel.className='admin-panel roster-admin-panel';
@@ -80,7 +80,7 @@
           </form>
         </div>
       </div>
-      <div class="module-section-heading" style="margin-top:26px"><div><span class="eyebrow">ALINEACIONES T${config.currentSeason}</span><h2>Historial y estado actual</h2></div></div>
+      <div class="module-section-heading" style="margin-top:26px"><div><span class="eyebrow">ALINEACIONES T${(config.rosterSeason ?? config.currentSeason)}</span><h2>Historial y estado actual</h2></div></div>
       <div class="roster-table-wrap"><table class="roster-table"><thead><tr><th>Piloto</th><th>Equipo</th><th>División</th><th>Tipo</th><th>Inicio</th><th>Fin</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="rosterRows"></tbody></table></div>
     `;
 
@@ -133,7 +133,7 @@
         p_country_code:String(fd.get('country_code')||'').trim()||null,
         p_region:String(fd.get('region')||'').trim()||null,
         p_result_alias:String(fd.get('result_alias')||'').trim()||null,
-        p_season_number:config.currentSeason,
+        p_season_number:(config.rosterSeason ?? config.currentSeason),
         p_team_id:reserveOnly?null:teamChoice,
         p_division:fd.get('division'),
         p_roster_status:reserveOnly?'reserve':fd.get('roster_status'),
@@ -158,7 +158,7 @@
       const reserveOnly=teamChoice==='__reserve__';
       const btn=assign.querySelector('button'); btn.disabled=true; btn.querySelector('span').textContent='GUARDANDO…';
       const {error}=await client.rpc('admin_assign_driver_roster',{
-        p_driver_id:fd.get('driver_id'),p_season_number:config.currentSeason,p_team_id:reserveOnly?null:teamChoice,
+        p_driver_id:fd.get('driver_id'),p_season_number:(config.rosterSeason ?? config.currentSeason),p_team_id:reserveOnly?null:teamChoice,
         p_division:fd.get('division'),p_roster_status:reserveOnly?'reserve':fd.get('roster_status'),p_start_round:Number(fd.get('start_round'))
       });
       if(error){setFormStatus(assign,error.message||'No se pudo guardar el fichaje.','error');btn.disabled=false;btn.querySelector('span').textContent='GUARDAR FICHAJE';return;}
