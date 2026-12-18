@@ -19,7 +19,7 @@
       client.from('drivers').select('id,nickname,race_number,is_active').eq('is_active',true).order('nickname'),
       client.from('teams').select('id,name').order('name'),
       client.from('profiles').select('id,driver_id'),
-      client.from('team_principals').select('user_id,team_id').eq('season_number',config.currentSeason).eq('is_active',true),
+      client.from('team_principals').select('user_id,team_id').eq('season_number',(config.rosterSeason ?? config.currentSeason)).eq('is_active',true),
       client.from('user_roles').select('user_id,role')
     ]);
 
@@ -137,7 +137,7 @@
           p_country_code: countryCode || null,
           p_region: region || null,
           p_result_alias: resultAlias || null,
-          p_season_number: config.currentSeason,
+          p_season_number: (config.rosterSeason ?? config.currentSeason),
           p_team_id: rosterTeamId,
           p_division: division,
           p_roster_status: rosterStatus,
@@ -202,7 +202,7 @@
         if (chosen.includes('pilot') && !driverId) { status.classList.add('error'); status.textContent='El rol Piloto necesita un piloto vinculado.'; return; }
         if (chosen.includes('team_principal') && !teamId) { status.classList.add('error'); status.textContent='Selecciona una escudería para Team Principal.'; return; }
         button.disabled = true; discardButton.disabled = true; button.textContent='GUARDANDO…';
-        const { error } = await client.rpc('staff_link_user',{p_user_id:account.user_id,p_driver_id:driverId,p_roles:chosen,p_team_id:teamId,p_season_number:config.currentSeason});
+        const { error } = await client.rpc('staff_link_user',{p_user_id:account.user_id,p_driver_id:driverId,p_roles:chosen,p_team_id:teamId,p_season_number:(config.rosterSeason ?? config.currentSeason)});
         if (error) { status.classList.add('error'); status.textContent=error.message || 'No se pudo guardar.'; button.disabled=false; discardButton.disabled=false; button.textContent='GUARDAR CONFIGURACIÓN'; return; }
         status.classList.add('success'); status.textContent='Cuenta configurada correctamente.';
         setTimeout(() => window.location.reload(),700);
