@@ -32,8 +32,8 @@
 
       <section class="module-section-heading"><div><span class="eyebrow">CONTROL DE GESTIÓN</span><h2>Situación de la escudería</h2></div><span class="system-indicator ok">DATOS EN VIVO</span></section>
       <section class="management-grid">
-        <article class="management-card"><span>MARGEN SALARY CAP</span><strong id="capAvailable">—</strong><small>disponible</small></article>
-        <article class="management-card"><span>CAP UTILIZADO</span><strong id="capUsage">—</strong><small>de 500 M</small></article>
+        <article class="management-card"><span id="capMarginLabel">MARGEN SALARY CAP</span><strong id="capAvailable">—</strong><small>disponible</small></article>
+        <article class="management-card"><span id="capUsageLabel">CAP UTILIZADO</span><strong id="capUsage">—</strong><small>de 500 M</small></article>
         <article class="management-card"><span>SPONSORS PENDIENTES</span><strong id="activeSponsors">—</strong><small id="activeSponsorsMoney">—</small></article>
         <article class="management-card"><span>PLANTILLA OFICIAL</span><strong id="rosterCount">—</strong><small>pilotos activos</small></article>
       </section>
@@ -59,7 +59,7 @@
 
       <section class="team-two-col">
         <article class="team-panel">
-          <span class="panel-label">SALARY CAP</span>
+          <span class="panel-label" id="capSeasonLabel">SALARY CAP</span>
           <div class="cap-value"><strong id="contractValue">—</strong><span>/</span><span id="salaryCap">—</span></div>
           <div class="license-meter"><div id="capMeterFill" class="license-meter-fill"></div></div>
           <p id="capStatus" class="muted">—</p>
@@ -78,8 +78,8 @@
         <article class="team-panel"><span class="panel-label">ACADEMY</span><div id="academyRoster" class="roster-list"></div></article>
       </section>
 
-      <section class="module-section-heading"><div><span class="eyebrow">CONTRATOS</span><h2>Valor de la plantilla</h2></div></section>
-      <section class="team-panel table-panel"><div class="table-wrap"><table class="team-table"><thead><tr><th>Piloto</th><th>Valor</th><th>Cláusula</th><th>Contrato</th></tr></thead><tbody id="contractsBody"></tbody></table></div></section>
+      <section class="module-section-heading"><div><span class="eyebrow">CONTRATOS</span><h2 id="contractSeasonLabel">Contratos vigentes</h2></div></section>
+      <section class="team-panel table-panel"><div class="table-wrap"><table class="team-table"><thead><tr><th>Piloto</th><th>Valor</th><th id="contractCapLabel">Cap</th><th>Cláusula</th><th>Contrato</th></tr></thead><tbody id="contractsBody"></tbody></table></div></section>
 
       <section class="module-section-heading"><div><span class="eyebrow">OBJETIVOS</span><h2>Sponsors activos</h2></div></section>
       <p id="sponsorReviewMessage" class="sponsor-review-message" role="status" aria-live="polite"></p>
@@ -95,6 +95,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
   <script src="js/config.js?v=4"></script>
-  <script src="js/team.js?v=7"></script>
+  <script src="js/team.js?v=8"></script>
 </body>
 </html>
