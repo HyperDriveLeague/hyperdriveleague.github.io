@@ -142,8 +142,9 @@
       const income = number(finance.total_income_m);
       const expense = number(finance.total_expense_m);
       const profit = number(finance.season_profit_m);
-      const cap = number(finance.salary_cap_m);
-      const capUsed = number(finance.active_contract_value_m);
+      const cap = number(finance.planning_salary_cap_m ?? finance.salary_cap_m);
+      const capUsed = number(finance.planning_active_contract_value_m ?? finance.active_contract_value_m);
+      const capSeason = number(finance.planning_season_number ?? finance.season_number);
       const capPercent = cap > 0 ? (capUsed / cap) * 100 : null;
       const percentWidth = capPercent === null ? 0 : Math.min(100, Math.max(0, capPercent));
       const positive = value => value >= 0 ? 'positive' : 'negative';
@@ -165,7 +166,7 @@
               <div class="admin-team-ranking-objective"><span>HyperDrive</span><strong>${objectives.hyperdrive.done}/${objectives.hyperdrive.total}</strong></div>
             </div>
             <div class="admin-team-ranking-stat cap">
-              <span class="admin-team-ranking-label">SALARY CAP UTILIZADO</span>
+              <span class="admin-team-ranking-label">SALARY CAP T${capSeason} UTILIZADO</span>
               <strong class="${capPercent !== null && capPercent > 100 ? 'negative' : ''}">${capPercent === null ? '—' : fmtPercent(capPercent) + '%'}</strong>
               <div class="admin-team-ranking-captrack"><span style="width:${percentWidth}%"></span></div>
               <small>${fmt(capUsed)} / ${fmt(cap)} M</small>
@@ -201,7 +202,7 @@
           .eq('season_number', config.currentSeason)
           .eq('is_active', true),
         client.from('team_financial_summary')
-          .select('team_account_id,team_name,season_number,net_balance_m,total_income_m,total_expense_m,season_profit_m,salary_cap_m,active_contract_value_m')
+          .select('team_account_id,team_name,season_number,net_balance_m,total_income_m,total_expense_m,season_profit_m,salary_cap_m,active_contract_value_m,planning_season_number,planning_salary_cap_m,planning_active_contract_value_m')
           .eq('season_number', config.currentSeason)
       ]);
       if (accountsResponse.error || summariesResponse.error) throw (accountsResponse.error || summariesResponse.error);
