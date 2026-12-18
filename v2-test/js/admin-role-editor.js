@@ -17,7 +17,7 @@
       client.from('user_roles').select('role').eq('user_id',session.user.id).eq('role','admin').maybeSingle(),
       client.from('profiles').select('id,driver_id,display_name,discord_username,is_active,application_status,drivers:driver_id(id,nickname,race_number)').neq('application_status','discarded').order('display_name'),
       client.from('user_roles').select('user_id,role'),
-      client.from('team_principals').select('user_id,team_id,season_number,is_active').eq('season_number',config.currentSeason).eq('is_active',true),
+      client.from('team_principals').select('user_id,team_id,season_number,is_active').eq('season_number',(config.rosterSeason ?? config.currentSeason)).eq('is_active',true),
       client.from('drivers').select('id,nickname,race_number,is_active').eq('is_active',true).order('nickname'),
       client.from('teams').select('id,name').order('name')
     ]);
@@ -99,7 +99,7 @@
       if (chosen.includes('pilot') && !driverId) { status.className='role-editor-status error'; status.textContent='Selecciona un piloto o quita el rol Piloto.'; return; }
       if (chosen.includes('team_principal') && !teamId) { status.className='role-editor-status error'; status.textContent='Selecciona una escudería o quita Team Principal.'; return; }
       save.disabled=true; save.querySelector('span').textContent='GUARDANDO…';
-      const { error } = await client.rpc('staff_link_user',{p_user_id:userId,p_driver_id:driverId,p_roles:chosen,p_team_id:teamId,p_season_number:config.currentSeason});
+      const { error } = await client.rpc('staff_link_user',{p_user_id:userId,p_driver_id:driverId,p_roles:chosen,p_team_id:teamId,p_season_number:(config.rosterSeason ?? config.currentSeason)});
       if (error) {
         status.className='role-editor-status error';
         status.textContent=error.message || 'No se pudieron guardar los cambios.';
