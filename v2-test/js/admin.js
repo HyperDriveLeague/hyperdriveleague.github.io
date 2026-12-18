@@ -119,7 +119,7 @@
     const [profilesResponse, rolesResponse, principalsResponse, pendingResponse] = await Promise.all([
       client.from('profiles').select('id, driver_id, display_name, is_active, application_status, created_at, drivers:driver_id(id, nickname, race_number)').neq('application_status','discarded').order('created_at', { ascending:true }),
       client.from('user_roles').select('user_id, role, created_at').order('created_at', { ascending:true }),
-      client.from('team_principals').select('user_id, team_id, season_number, is_active, teams:team_id(name)').eq('season_number', config.currentSeason).eq('is_active', true),
+      client.from('team_principals').select('user_id, team_id, season_number, is_active, teams:team_id(name)').eq('season_number', config.rosterSeason ?? config.currentSeason).eq('is_active', true),
       client.rpc('staff_pending_accounts')
     ]);
 
