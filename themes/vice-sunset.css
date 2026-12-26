@@ -64,3 +64,14 @@ html[data-hd-theme="vice"] .hd-home .hd-calendar-strip{grid-template-columns:rep
 @media(max-width:1020px){html[data-hd-theme="vice"] .hd-home .hd-calendar-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){html[data-hd-theme="vice"] .hd-home .hd-calendar-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hd-race-clock[hidden]{display:none}
+
+/* Final responsive tuning after live preview */
+html[data-hd-theme="vice"] .hd-home :is(.standings-header,.standings-row){grid-template-columns:32px minmax(0,1.35fr) minmax(0,1fr) 43px;padding:0 12px;gap:6px;min-width:0}
+html[data-hd-theme="vice"] .hd-home .standings-driver{min-width:0;gap:7px}
+html[data-hd-theme="vice"] .hd-home .driver-photo-wrapper{width:42px;height:53px;flex:0 0 42px}
+html[data-hd-theme="vice"] .hd-home .driver-photo{width:42px;height:53px;object-fit:contain}
+html[data-hd-theme="vice"] .hd-home :is(.driver-name,.standings-team){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+html[data-hd-theme="vice"] .hd-home .standings-points{font-size:15px}
+html[data-hd-theme="vice"] .hd-home .standings-position{font-size:14px}
+@media(min-width:1051px){html[data-hd-theme="vice"] .main-header{padding:0 26px}html[data-hd-theme="vice"] .main-header .logo{margin-right:28px}html[data-hd-theme="vice"] .main-nav{gap:clamp(10px,1.45vw,22px)}html[data-hd-theme="vice"] #more-menu-button{white-space:nowrap}html[data-hd-theme="vice"] .hd-hero-copy h1{font-size:clamp(87px,10.2vw,155px);white-space:nowrap}html[data-hd-theme="vice"] .hd-hero-copy h1 span{display:inline}}
+@media(max-width:600px){html[data-hd-theme="vice"] .hd-home :is(.standings-header,.standings-row){grid-template-columns:24px minmax(0,1.3fr) minmax(0,.9fr) 34px;padding:0 7px;gap:4px}html[data-hd-theme="vice"] .hd-home .driver-photo-wrapper{width:27px;height:42px;flex-basis:27px}html[data-hd-theme="vice"] .hd-home .driver-photo{width:27px;height:42px}html[data-hd-theme="vice"] .hd-home :is(.standings-team,.driver-name){font-size:11px}}

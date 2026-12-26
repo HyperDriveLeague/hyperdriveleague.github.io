@@ -122,7 +122,7 @@
 
             <div class="footer-bottom">
                 <span>© 2026 HYPERDRIVE LEAGUE</span>
-                <span>SEASON 8</span>
+                <span class="hd-original-only">SEASON 8</span><span class="hd-vice-only">TEMPORADA 9</span>
             </div>
         </footer>
     `;
