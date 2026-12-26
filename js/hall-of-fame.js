@@ -378,7 +378,7 @@
             output.replaceChildren(); status.textContent = 'Cargando archivo…';
             try {
                 const [standings,sessions,results] = await Promise.all([
-                    read(a?'academy_historical_standings':'historical_final_standings',filter,'competition,position,entrant_name,team_name,points','competition,position'),
+                    read(a?'academy_historical_standings':'historical_final_standings',filter,'competition,position,entrant_name,team_name,points,details','competition,position'),
                     read(a?'academy_historical_sessions':'historical_race_sessions',filter,a?'round_number,session_type,grand_prix,winner_name,pole_name,fastest_lap_name,source_file':'round_number,session_type,grand_prix,winner_name,fastest_lap_driver_name,source_file,details','round_number,session_type'),
                     read(a?'academy_historical_results':'historical_race_results',filter,'round_number,session_type,driver_name,published_position,status,source_row','round_number,session_type,source_row')
                 ]);
@@ -388,12 +388,22 @@
                     const list = standings.filter(s=>s.competition===type);
                     if(list.length) showTable(label+' · clasificación oficial',['Pos.','Nombre','Equipo','Puntos'],list.map(s=>[s.position,s.entrant_name,s.team_name,s.points]));
                 }
+                const matrix = standings.filter(s => s.competition === 'drivers' && (s.details?.round_points || s.details?.published_round_points));
+                if (matrix.length) {
+                    const values = s => (s.details?.round_points || s.details?.published_round_points || []).map(x => typeof x === 'object' && x !== null ? x.points_token ?? x.points : x);
+                    const width = Math.max(...matrix.map(s=>values(s).length));
+                    showTable('Puntos por ronda · publicación original',['Piloto',...Array.from({length:width},(_,i)=>'R'+(i+1)),'Total oficial'],matrix.map(s=>[s.entrant_name,...Array.from({length:width},(_,i)=>values(s)[i]??'—'),s.points]));
+                }
                 const counts=new Map();
                 results.forEach(r=>{const k=r.round_number+'|'+r.session_type; counts.set(k,(counts.get(k)||0)+1)});
                 if(sessions.length) showTable('Sesiones documentadas',['Ronda','GP','Sesión','Ganador publicado','Pole','Vuelta rápida','Filas'],sessions.map(s=>[s.round_number,s.grand_prix,s.session_type,s.winner_name,a?s.pole_name:s.details?.pole?.name_original,a?s.fastest_lap_name:s.fastest_lap_driver_name,counts.get(s.round_number+'|'+s.session_type)||'—']));
                 const stats=new Map();
+                const seenPositions = new Set();
                 for (const r of results) {
                     if(r.session_type!=='race'||!r.driver_name||!r.published_position||['DNF','DSQ','DNS','OUT'].includes(String(r.status).toUpperCase())||/^(ai-driver|piloto de ia|sin identificar)$/i.test(r.driver_name)) continue;
+                    const pkey=r.round_number+'|'+r.session_type+'|'+r.published_position;
+                    if(seenPositions.has(pkey)) continue;
+                    seenPositions.add(pkey);
                     const x=stats.get(r.driver_name)||{races:0,wins:0,podiums:0};
                     x.races++; if(r.published_position===1)x.wins++; if(r.published_position<=3)x.podiums++;
                     stats.set(r.driver_name,x);
