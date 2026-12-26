@@ -10,7 +10,7 @@
 
 .championship-page {
     min-height: 100vh;
-    background: #08090b;
+    background: var(--hd-ink, #08090b);
 }
 
 
@@ -33,13 +33,13 @@
     background:
         radial-gradient(
             circle at 82% 30%,
-            rgba(255, 213, 0, 0.10),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.10),
             transparent 32%
         ),
         linear-gradient(
             135deg,
-            #0d0f12 0%,
-            #08090b 70%
+            var(--hd-dark, #0d0f12) 0%,
+            var(--hd-ink, #08090b) 70%
         );
 
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
@@ -143,10 +143,10 @@
     background:
         radial-gradient(
             circle at 15% 12%,
-            rgba(255, 213, 0, 0.035),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.035),
             transparent 25%
         ),
-        #08090b;
+        var(--hd-ink, #08090b);
 }
 
 
@@ -213,7 +213,7 @@
 .championship-tab.active {
     background: var(--yellow);
 
-    color: #08090b;
+    color: var(--hd-ink, #08090b);
 }
 
 
@@ -483,7 +483,7 @@
 
     padding: 4px 7px;
 
-    border: 1px solid rgba(255, 213, 0, 0.25);
+    border: 1px solid rgba(var(--hd-accent-rgb, 255, 213, 0), 0.25);
 
     border-radius: 4px;
 

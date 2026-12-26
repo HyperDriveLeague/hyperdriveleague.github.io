@@ -13,10 +13,10 @@
     background:
         radial-gradient(
             circle at top right,
-            rgba(255, 214, 0, 0.06),
+            rgba(var(--hd-accent-rgb, 255, 214, 0), 0.06),
             transparent 34%
         ),
-        #080808;
+        var(--hd-ink, #080808);
 }
 
 
@@ -42,7 +42,7 @@
     background:
         linear-gradient(
             135deg,
-            rgba(255, 214, 0, 0.08),
+            rgba(var(--hd-accent-rgb, 255, 214, 0), 0.08),
             transparent 42%
         );
 }
@@ -64,7 +64,7 @@
 
     letter-spacing: 0.18em;
 
-    color: #ffd600;
+    color: var(--hd-accent, #ffd600);
 }
 
 
@@ -151,7 +151,7 @@
 
     letter-spacing: 0.16em;
 
-    color: #ffd600;
+    color: var(--hd-accent, #ffd600);
 }
 
 
@@ -227,11 +227,11 @@
 
 
 .videos-youtube-button:hover {
-    border-color: #ffd600;
+    border-color: var(--hd-accent, #ffd600);
 
-    background: #ffd600;
+    background: var(--hd-accent, #ffd600);
 
-    color: #080808;
+    color: var(--hd-ink, #080808);
 }
 
 
@@ -272,7 +272,7 @@
 
     border-radius: 8px;
 
-    background: #101010;
+    background: var(--hd-dark, #101010);
 
     transition:
         transform 0.22s ease,
@@ -285,10 +285,9 @@
     transform: translateY(-5px);
 
     border-color:
-        rgba(
-            255,
+        rgba(var(--hd-accent-rgb, 255,
             214,
-            0,
+            0),
             0.38
         );
 
@@ -316,7 +315,7 @@
 
     overflow: hidden;
 
-    background: #050505;
+    background: var(--hd-ink, #050505);
 }
 
 
@@ -389,9 +388,9 @@
 
     border-radius: 50%;
 
-    background: #ffd600;
+    background: var(--hd-accent, #ffd600);
 
-    color: #080808;
+    color: var(--hd-ink, #080808);
 
     font-size: 1.05rem;
 
@@ -467,7 +466,7 @@
 
     letter-spacing: 0.12em;
 
-    color: #ffd600;
+    color: var(--hd-accent, #ffd600);
 }
 
 
@@ -541,10 +540,9 @@
 
     border:
         1px solid
-        rgba(
-            255,
+        rgba(var(--hd-accent-rgb, 255,
             214,
-            0,
+            0),
             0.55
         );
 
@@ -552,7 +550,7 @@
 
     background: transparent;
 
-    color: #ffd600;
+    color: var(--hd-accent, #ffd600);
 
     font-size: 0.76rem;
     font-weight: 900;
@@ -569,9 +567,9 @@
 
 
 .videos-more-button:hover {
-    background: #ffd600;
+    background: var(--hd-accent, #ffd600);
 
-    color: #080808;
+    color: var(--hd-ink, #080808);
 
     transform: translateY(-2px);
 }

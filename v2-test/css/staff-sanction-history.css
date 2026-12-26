@@ -1,7 +1,7 @@
 /* Temporada en curso: historial completo de sanciones deportivas */
 .season-sanctions-heading-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.season-sanctions-open{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 15px;border-radius:9px;border:1px solid rgba(255,213,0,.52);background:rgba(255,213,0,.075);color:var(--yellow);font:900 10px Inter,Arial,sans-serif;letter-spacing:.045em;cursor:pointer;transition:background .18s,border-color .18s}
-.season-sanctions-open:hover{background:rgba(255,213,0,.16);border-color:var(--yellow)}
+.season-sanctions-open{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 15px;border-radius:9px;border:1px solid rgba(var(--hd-accent-rgb, 255,213,0),.52);background:rgba(var(--hd-accent-rgb, 255,213,0),.075);color:var(--yellow);font:900 10px Inter,Arial,sans-serif;letter-spacing:.045em;cursor:pointer;transition:background .18s,border-color .18s}
+.season-sanctions-open:hover{background:rgba(var(--hd-accent-rgb, 255,213,0),.16);border-color:var(--yellow)}
 .season-sanctions-open span{font-size:16px;line-height:1}
 .season-sanctions-open.staff-nav-hidden{display:none!important}
 .season-sanctions-dialog{position:fixed;inset:0;box-sizing:border-box;width:min(1150px,calc(100vw - 28px));max-width:1150px;max-height:min(90dvh,950px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid rgba(255,255,255,.19);border-radius:16px;background:#0f1115;color:#fff;box-shadow:0 30px 100px rgba(0,0,0,.7);font-family:Inter,Arial,sans-serif}
@@ -27,7 +27,7 @@
 .season-sanctions-table .driver-name{font-weight:900;color:#fff}
 .season-sanctions-table .team-name{font-weight:700;color:#e0e2e5}
 .season-sanctions-table .team-beneficiary{display:block;color:#9b9fa9;font-size:9px;line-height:1.55;margin-top:4px}
-.season-sanctions-table .sanction-article{display:inline-block;border-radius:5px;border:1px solid rgba(255,213,0,.22);color:var(--yellow);font-weight:900;font-size:10px;padding:4px 6px;white-space:nowrap}
+.season-sanctions-table .sanction-article{display:inline-block;border-radius:5px;border:1px solid rgba(var(--hd-accent-rgb, 255,213,0),.22);color:var(--yellow);font-weight:900;font-size:10px;padding:4px 6px;white-space:nowrap}
 .season-sanctions-table .sanction-description{max-width:340px;white-space:normal;min-width:180px;overflow-wrap:anywhere}
 .season-sanctions-table .sanction-points{font-weight:900;color:#ff929e}
 .season-sanctions-table .sanction-empty{text-align:center;color:#8c929a;padding:24px;font-size:12px}

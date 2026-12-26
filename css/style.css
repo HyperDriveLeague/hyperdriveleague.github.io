@@ -10,12 +10,12 @@
 }
 
 :root {
-    --yellow: #ffd500;
-    --black: #08090b;
-    --dark: #0e1013;
-    --dark-light: #17191e;
+    --yellow: var(--hd-accent, #ffd500);
+    --black: var(--hd-ink, #08090b);
+    --dark: var(--hd-dark, #0e1013);
+    --dark-light: var(--hd-panel, #17191e);
     --white: #ffffff;
-    --grey: #9b9da3;
+    --grey: var(--hd-muted, #9b9da3);
 }
 
 body {
@@ -39,7 +39,7 @@ body {
 
     padding: 0 42px;
 
-    background: rgba(8, 9, 11, 0.97);
+    background: rgba(var(--hd-ink-rgb, 8, 9, 11), 0.97);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
     position: sticky;
@@ -130,7 +130,7 @@ body {
 }
 
 .discord-button:hover {
-    background: #ffe13b;
+    background: var(--hd-accent-light, #ffe13b);
     transform: translateY(-2px);
 }
 
@@ -153,11 +153,11 @@ body {
     background:
         linear-gradient(
             90deg,
-            rgba(8, 9, 11, 1) 0%,
-            rgba(8, 9, 11, 0.98) 30%,
-            rgba(8, 9, 11, 0.78) 48%,
-            rgba(8, 9, 11, 0.18) 72%,
-            rgba(8, 9, 11, 0.05) 100%
+            rgba(var(--hd-ink-rgb, 8, 9, 11), 1) 0%,
+            rgba(var(--hd-ink-rgb, 8, 9, 11), 0.98) 30%,
+            rgba(var(--hd-ink-rgb, 8, 9, 11), 0.78) 48%,
+            rgba(var(--hd-ink-rgb, 8, 9, 11), 0.18) 72%,
+            rgba(var(--hd-ink-rgb, 8, 9, 11), 0.05) 100%
         ),
         url("../images/hero/hero-hyperdrive.png");
 
@@ -272,7 +272,7 @@ body {
 }
 
 .hero-primary:hover {
-    background: #ffe13b;
+    background: var(--hd-accent-light, #ffe13b);
     transform: translateY(-2px);
 }
 
@@ -306,7 +306,7 @@ body {
 
     border-left: 3px solid var(--yellow);
 
-    background: rgba(14, 16, 19, 0.8);
+    background: rgba(var(--hd-dark-rgb, 14, 16, 19), 0.8);
     backdrop-filter: blur(8px);
 }
 
@@ -347,7 +347,7 @@ body {
 .next-race-section {
     position: relative;
     padding: 95px 7%;
-    background: #0d0f12;
+    background: var(--hd-dark, #0d0f12);
     border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
@@ -361,7 +361,7 @@ body {
     background: linear-gradient(
         90deg,
         var(--yellow),
-        rgba(255, 213, 0, 0)
+        rgba(var(--hd-accent-rgb, 255, 213, 0), 0)
     );
 }
 
@@ -424,10 +424,10 @@ body {
     background:
         linear-gradient(
             135deg,
-            rgba(255, 213, 0, 0.09),
-            rgba(255, 213, 0, 0)
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.09),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0)
         ),
-        #15171b;
+        var(--hd-panel, #15171b);
 
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -500,7 +500,7 @@ body {
 
     padding: 32px;
 
-    background: #15171b;
+    background: var(--hd-panel, #15171b);
 
     border: 1px solid rgba(255, 255, 255, 0.08);
 
@@ -511,7 +511,7 @@ body {
 
 .division-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(255, 213, 0, 0.45);
+    border-color: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.45);
 }
 
 .division-label {
@@ -612,10 +612,10 @@ body {
     background:
         radial-gradient(
             circle at 85% 10%,
-            rgba(255, 213, 0, 0.06),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.06),
             transparent 28%
         ),
-        #08090b;
+        var(--hd-ink, #08090b);
     border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -688,7 +688,7 @@ body {
 
 .standings-tab.active {
     background: var(--yellow);
-    color: #090a0c;
+    color: var(--hd-ink, #090a0c);
 }
 
 
@@ -786,7 +786,7 @@ body {
     background:
         linear-gradient(
             90deg,
-            rgba(255, 213, 0, 0.08),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.08),
             transparent 55%
         );
 }
@@ -911,10 +911,10 @@ body {
     background:
         radial-gradient(
             circle at 15% 15%,
-            rgba(255, 213, 0, 0.05),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.05),
             transparent 28%
         ),
-        #0b0c0f;
+        var(--hd-ink, #0b0c0f);
 
     border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -1016,7 +1016,7 @@ body {
 
 .results-tab.active {
     background: var(--yellow);
-    color: #090a0c;
+    color: var(--hd-ink, #090a0c);
 }
 
 
@@ -1177,11 +1177,11 @@ body {
     background:
         linear-gradient(
             180deg,
-            rgba(255, 213, 0, 0.10),
-            rgba(255, 213, 0, 0.025)
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.10),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.025)
         );
 
-    border-color: rgba(255, 213, 0, 0.28);
+    border-color: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.28);
 }
 
 
@@ -1277,7 +1277,7 @@ body {
 
 .news-section {
     padding: 90px 6%;
-    background: #08090b;
+    background: var(--hd-ink, #08090b);
     border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -1390,7 +1390,7 @@ body {
     background:
         linear-gradient(
             135deg,
-            rgba(255, 213, 0, 0.10),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.10),
             rgba(255, 255, 255, 0.02)
         );
 
@@ -1460,10 +1460,10 @@ body {
     background:
         radial-gradient(
             circle at 85% 5%,
-            rgba(255, 213, 0, 0.05),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.05),
             transparent 28%
         ),
-        #08090b;
+        var(--hd-ink, #08090b);
 }
 
 
@@ -1623,10 +1623,10 @@ body {
     background:
         radial-gradient(
             circle at 85% 5%,
-            rgba(255, 213, 0, 0.05),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.05),
             transparent 30%
         ),
-        #08090b;
+        var(--hd-ink, #08090b);
 }
 
 
@@ -1756,7 +1756,7 @@ body {
     background:
         linear-gradient(
             135deg,
-            rgba(255, 213, 0, 0.11),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.11),
             rgba(255, 255, 255, 0.02)
         );
 }
@@ -1861,10 +1861,10 @@ body {
     background:
         radial-gradient(
             circle at 15% 15%,
-            rgba(255, 213, 0, 0.055),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.055),
             transparent 30%
         ),
-        #0b0c0f;
+        var(--hd-ink, #0b0c0f);
 
     border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -1969,11 +1969,11 @@ body {
     background:
         linear-gradient(
             145deg,
-            rgba(255, 213, 0, 0.055),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.055),
             rgba(255, 255, 255, 0.018)
         );
 
-    border-color: rgba(255, 213, 0, 0.20);
+    border-color: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.20);
 }
 
 
@@ -2051,10 +2051,10 @@ body {
         ),
         radial-gradient(
             circle at 12% 10%,
-            rgba(255, 213, 0, 0.045),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.045),
             transparent 30%
         ),
-        #08090b;
+        var(--hd-ink, #08090b);
 
     border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -2232,7 +2232,7 @@ body {
             145deg,
             rgba(145, 70, 255, 0.13),
             rgba(255, 255, 255, 0.018) 52%,
-            rgba(255, 213, 0, 0.025)
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.025)
         );
 
     border: 1px solid rgba(255, 255, 255, 0.09);
@@ -2294,15 +2294,15 @@ body {
     background:
         linear-gradient(
             180deg,
-            rgba(8, 9, 11, 0.10),
-            rgba(8, 9, 11, 0.88)
+            rgba(var(--hd-ink-rgb, 8, 9, 11), 0.10),
+            rgba(var(--hd-ink-rgb, 8, 9, 11), 0.88)
         ),
         radial-gradient(
             circle at 72% 25%,
             rgba(145, 70, 255, 0.38),
             transparent 38%
         ),
-        #111318;
+        var(--hd-dark, #111318);
 
     border: 1px solid rgba(255, 255, 255, 0.10);
     border-radius: 12px;
@@ -2347,13 +2347,13 @@ body {
     background:
         radial-gradient(
             circle at 18% 15%,
-            rgba(255, 213, 0, 0.10),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.10),
             transparent 30%
         ),
         linear-gradient(
             135deg,
             #0a0b0d,
-            #101216 60%,
+            var(--hd-dark, #101216) 60%,
             #0a0b0d
         );
 
@@ -2374,7 +2374,7 @@ body {
     background: linear-gradient(
         90deg,
         var(--yellow),
-        rgba(255, 213, 0, 0)
+        rgba(var(--hd-accent-rgb, 255, 213, 0), 0)
     );
 }
 
@@ -2445,7 +2445,7 @@ body {
     padding: 0 27px;
 
     background: var(--yellow);
-    color: #090a0c;
+    color: var(--hd-ink, #090a0c);
 
     border-radius: 4px;
 
@@ -2463,8 +2463,8 @@ body {
 
 .join-button:hover {
     transform: translateY(-2px);
-    background: #ffe13b;
-    box-shadow: 0 14px 34px rgba(255, 213, 0, 0.14);
+    background: var(--hd-accent-light, #ffe13b);
+    box-shadow: 0 14px 34px rgba(var(--hd-accent-rgb, 255, 213, 0), 0.14);
 }
 
 
@@ -2505,11 +2505,11 @@ body {
 
 .join-step:hover {
     transform: translateX(5px);
-    border-color: rgba(255, 213, 0, 0.26);
+    border-color: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.26);
     background:
         linear-gradient(
             135deg,
-            rgba(255, 213, 0, 0.055),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.055),
             rgba(255, 255, 255, 0.018)
         );
 }
@@ -2522,10 +2522,10 @@ body {
     width: 58px;
     height: 58px;
 
-    background: rgba(255, 213, 0, 0.08);
+    background: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.08);
     color: var(--yellow);
 
-    border: 1px solid rgba(255, 213, 0, 0.20);
+    border: 1px solid rgba(var(--hd-accent-rgb, 255, 213, 0), 0.20);
     border-radius: 12px;
 
     font-size: 1.05rem;
@@ -2563,7 +2563,7 @@ body {
     background:
         radial-gradient(
             circle at 88% 0%,
-            rgba(255, 213, 0, 0.045),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.045),
             transparent 26%
         ),
         #07080a;
@@ -2583,9 +2583,9 @@ body {
 
     background: linear-gradient(
         90deg,
-        rgba(255, 213, 0, 0.95),
-        rgba(255, 213, 0, 0.10) 38%,
-        rgba(255, 213, 0, 0)
+        rgba(var(--hd-accent-rgb, 255, 213, 0), 0.95),
+        rgba(var(--hd-accent-rgb, 255, 213, 0), 0.10) 38%,
+        rgba(var(--hd-accent-rgb, 255, 213, 0), 0)
     );
 }
 
@@ -2722,7 +2722,7 @@ body {
 }
 
 .footer-bottom span:last-child {
-    color: rgba(255, 213, 0, 0.62);
+    color: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.62);
 }
 
 /* ========================================
@@ -3025,9 +3025,9 @@ body {
         background:
             linear-gradient(
                 90deg,
-                rgba(8, 9, 11, 0.98) 0%,
-                rgba(8, 9, 11, 0.92) 50%,
-                rgba(8, 9, 11, 0.55) 100%
+                rgba(var(--hd-ink-rgb, 8, 9, 11), 0.98) 0%,
+                rgba(var(--hd-ink-rgb, 8, 9, 11), 0.92) 50%,
+                rgba(var(--hd-ink-rgb, 8, 9, 11), 0.55) 100%
             ),
             url("../images/hero/hero-hyperdrive.png");
         background-size: cover;
@@ -3629,8 +3629,8 @@ body {
 }
 
 .mobile-menu-toggle:hover {
-    border-color: rgba(255, 213, 0, 0.45);
-    background: rgba(255, 213, 0, 0.05);
+    border-color: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.45);
+    background: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.05);
 }
 
 .mobile-menu-toggle span {
@@ -3696,10 +3696,10 @@ body {
         background:
             radial-gradient(
                 circle at 90% 5%,
-                rgba(255, 213, 0, 0.08),
+                rgba(var(--hd-accent-rgb, 255, 213, 0), 0.08),
                 transparent 28%
             ),
-            rgba(8, 9, 11, 0.985);
+            rgba(var(--hd-ink-rgb, 8, 9, 11), 0.985);
 
         border-top: 1px solid rgba(255, 255, 255, 0.06);
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -3756,14 +3756,14 @@ body {
 
     .mobile-menu-nav a:hover {
         color: var(--yellow);
-        border-color: rgba(255, 213, 0, 0.26);
-        background: rgba(255, 213, 0, 0.04);
+        border-color: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.26);
+        background: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.04);
     }
 
     .mobile-menu-nav a.active {
         color: var(--yellow);
-        border-color: rgba(255, 213, 0, 0.22);
-        background: rgba(255, 213, 0, 0.045);
+        border-color: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.22);
+        background: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.045);
     }
 
     .mobile-menu-social {

@@ -12,5 +12,5 @@
 .prize-history-scroll {overflow-x:auto;margin-top:12px;}
 .prize-history-table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;}
 .prize-history-table th,.prize-history-table td {text-align:left;padding:12px;border-bottom:1px solid #444;min-width:90px;}
-.prize-history-table th {color:#ffd600;}
+.prize-history-table th {color:var(--hd-accent, #ffd600);}
 .prize-history-table button {white-space:nowrap;}

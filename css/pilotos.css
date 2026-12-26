@@ -14,10 +14,10 @@
     background:
         radial-gradient(
             circle at 80% 0%,
-            rgba(255, 213, 0, 0.055),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.055),
             transparent 30%
         ),
-        #080808;
+        var(--hd-ink, #080808);
 
     color: #ffffff;
 }
@@ -39,8 +39,8 @@
     background:
         linear-gradient(
             135deg,
-            #111111 0%,
-            #080808 62%,
+            var(--hd-dark, #111111) 0%,
+            var(--hd-ink, #080808) 62%,
             #151200 100%
         );
 }
@@ -84,7 +84,7 @@
     border-radius: 50%;
 
     background:
-        rgba(255, 213, 0, 0.07);
+        rgba(var(--hd-accent-rgb, 255, 213, 0), 0.07);
 
     filter: blur(10px);
 
@@ -109,7 +109,7 @@
     margin-bottom: 18px;
 
     color:
-        var(--yellow, #ffd500);
+        var(--yellow, var(--hd-accent, #ffd500));
 
     font-size: 12px;
     font-weight: 900;
@@ -200,8 +200,8 @@
     background:
         linear-gradient(
             135deg,
-            #111111,
-            #0c0c0c
+            var(--hd-dark, #111111),
+            var(--hd-dark, #0c0c0c)
         );
 
     color: #ffffff;
@@ -222,7 +222,7 @@
         translateY(-2px);
 
     border-color:
-        rgba(255, 213, 0, 0.28);
+        rgba(var(--hd-accent-rgb, 255, 213, 0), 0.28);
 }
 
 
@@ -240,7 +240,7 @@
     border-radius: 50%;
 
     background:
-        rgba(255, 213, 0, 0.055);
+        rgba(var(--hd-accent-rgb, 255, 213, 0), 0.055);
 
     opacity: 0;
 
@@ -251,14 +251,14 @@
 
 .drivers-division-button.active {
     border-color:
-        rgba(255, 213, 0, 0.45);
+        rgba(var(--hd-accent-rgb, 255, 213, 0), 0.45);
 
     background:
         linear-gradient(
             135deg,
-            rgba(255, 213, 0, 0.09),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.09),
             #12110c 35%,
-            #0c0c0c
+            var(--hd-dark, #0c0c0c)
         );
 
     box-shadow:
@@ -303,7 +303,7 @@
 
 .drivers-division-button.active strong {
     color:
-        var(--yellow, #ffd500);
+        var(--yellow, var(--hd-accent, #ffd500));
 }
 
 
@@ -330,7 +330,7 @@
     margin-bottom: 8px;
 
     color:
-        var(--yellow, #ffd500);
+        var(--yellow, var(--hd-accent, #ffd500));
 
     font-size: 10px;
     font-weight: 900;
@@ -388,14 +388,14 @@
     padding: 17px 20px;
 
     border:
-        1px solid rgba(255, 213, 0, 0.14);
+        1px solid rgba(var(--hd-accent-rgb, 255, 213, 0), 0.14);
 
     border-radius: 10px;
 
     background:
         linear-gradient(
             135deg,
-            rgba(255, 213, 0, 0.04),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.04),
             rgba(255, 255, 255, 0.015)
         );
 }
@@ -413,15 +413,15 @@
     height: 48px;
 
     border:
-        1px solid rgba(255, 213, 0, 0.4);
+        1px solid rgba(var(--hd-accent-rgb, 255, 213, 0), 0.4);
 
     border-radius: 10px;
 
     background:
-        rgba(255, 213, 0, 0.08);
+        rgba(var(--hd-accent-rgb, 255, 213, 0), 0.08);
 
     color:
-        var(--yellow, #ffd500);
+        var(--yellow, var(--hd-accent, #ffd500));
 
     font-size: 17px;
     font-weight: 900;
@@ -479,7 +479,7 @@
 
     border-radius: 14px;
 
-    background: #101010;
+    background: var(--hd-dark, #101010);
 
     color:
         rgba(255, 255, 255, 0.42);
@@ -585,8 +585,8 @@
         linear-gradient(
             180deg,
             #171717 0%,
-            #101010 45%,
-            #090909 100%
+            var(--hd-dark, #101010) 45%,
+            var(--hd-ink, #090909) 100%
         );
 }
 
@@ -607,8 +607,8 @@
     background:
         linear-gradient(
             145deg,
-            #151515,
-            #0c0c0c
+            var(--hd-panel, #151515),
+            var(--hd-dark, #0c0c0c)
         );
 }
 
@@ -630,7 +630,7 @@
     height: 4px;
 
     background:
-        var(--team-color, #ffd500);
+        var(--team-color, var(--hd-accent, #ffd500));
 
     z-index: 6;
 }
@@ -650,7 +650,7 @@
     border-radius: 50%;
 
     background:
-        var(--team-color, #ffd500);
+        var(--team-color, var(--hd-accent, #ffd500));
 
     opacity: 0.08;
 
@@ -734,7 +734,7 @@
 
 .driver-power-value {
     color:
-        var(--yellow, #ffd500);
+        var(--yellow, var(--hd-accent, #ffd500));
 
     font-size: 31px;
     font-weight: 900;
@@ -807,7 +807,7 @@
             to bottom,
             transparent,
             rgba(9, 9, 9, 0.35),
-            #090909 96%
+            var(--hd-ink, #090909) 96%
         );
 
     pointer-events: none;
@@ -854,7 +854,7 @@
         linear-gradient(
             180deg,
             #191919,
-            #0d0d0d
+            var(--hd-dark, #0d0d0d)
         );
 
     color:
@@ -929,7 +929,7 @@
     border-radius: 10px;
 
     background:
-        var(--team-color, #ffd500);
+        var(--team-color, var(--hd-accent, #ffd500));
 }
 
 
@@ -953,7 +953,7 @@
     content: "●";
 
     color:
-        var(--team-color, #ffd500);
+        var(--team-color, var(--hd-accent, #ffd500));
 
     font-size: 6px;
 }
@@ -988,7 +988,7 @@
 
 .driver-flip-hint span:last-child {
     color:
-        var(--yellow, #ffd500);
+        var(--yellow, var(--hd-accent, #ffd500));
 
     font-size: 17px;
 }
@@ -1029,7 +1029,7 @@
     margin-top: 6px;
 
     color:
-        var(--team-color, #ffd500);
+        var(--team-color, var(--hd-accent, #ffd500));
 
     font-size: 8px;
     font-weight: 900;
@@ -1091,10 +1091,10 @@
 
 .driver-stat.highlight {
     border-color:
-        rgba(255, 213, 0, 0.22);
+        rgba(var(--hd-accent-rgb, 255, 213, 0), 0.22);
 
     background:
-        rgba(255, 213, 0, 0.055);
+        rgba(var(--hd-accent-rgb, 255, 213, 0), 0.055);
 }
 
 
@@ -1124,7 +1124,7 @@
 .driver-stat.highlight
 .driver-stat-value {
     color:
-        var(--yellow, #ffd500);
+        var(--yellow, var(--hd-accent, #ffd500));
 }
 
 
@@ -1157,7 +1157,7 @@
 
 .driver-back-footer strong {
     color:
-        var(--yellow, #ffd500);
+        var(--yellow, var(--hd-accent, #ffd500));
 
     font-size: 17px;
 }
@@ -1186,7 +1186,7 @@
 
 .drivers-help-icon {
     color:
-        var(--yellow, #ffd500);
+        var(--yellow, var(--hd-accent, #ffd500));
 
     font-size: 18px;
 }

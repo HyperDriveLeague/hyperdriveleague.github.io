@@ -3,19 +3,19 @@
 ======================================== */
 
 :root {
-    --store-yellow: #ffd500;
+    --store-yellow: var(--hd-accent, #ffd500);
     --store-purple: #7257ff;
     --store-blue: #16d9ff;
     --store-pink: #ff4f9a;
     --store-orange: #ff7a00;
     --store-lime: #b7ff32;
-    --store-ink: #08090b;
+    --store-ink: var(--hd-ink, #08090b);
     --store-paper: #f5f2e8;
 }
 
 .store-page {
     overflow: hidden;
-    background: #0b0b0f;
+    background: var(--hd-ink, #0b0b0f);
     color: #fff;
 }
 
@@ -36,7 +36,7 @@
     overflow: hidden;
     isolation: isolate;
     background:
-        linear-gradient(115deg, #11101a 0%, #0b0b0f 50%, #101122 100%);
+        linear-gradient(115deg, #11101a 0%, var(--hd-ink, #0b0b0f) 50%, #101122 100%);
 }
 
 .store-hero::before {
@@ -118,7 +118,7 @@
 
 .store-drop-label span {
     background: var(--store-yellow);
-    color: #050505;
+    color: var(--hd-ink, #050505);
 }
 
 .store-drop-label b {
@@ -171,9 +171,9 @@
     align-items: center;
     gap: 18px;
     padding: 0 22px 0 25px;
-    border: 2px solid #080808;
+    border: 2px solid var(--hd-ink, #080808);
     background: var(--store-yellow);
-    color: #050505;
+    color: var(--hd-ink, #050505);
     text-decoration: none;
     font-size: 11px;
     font-weight: 900;
@@ -209,8 +209,8 @@
     width: 245px;
     height: 310px;
     padding: 24px;
-    border: 3px solid #080808;
-    color: #080808;
+    border: 3px solid var(--hd-ink, #080808);
+    color: var(--hd-ink, #080808);
     box-shadow: 12px 12px 0 rgba(0,0,0,.34);
 }
 
@@ -280,7 +280,7 @@
     font-weight: 900;
     letter-spacing: -.04em;
     transform: rotate(10deg);
-    border: 3px solid #080808;
+    border: 3px solid var(--hd-ink, #080808);
 }
 
 .store-ring {
@@ -302,18 +302,18 @@
     bottom: 18px;
     transform: rotate(6deg);
     background:
-        conic-gradient(#fff 25%, #0b0b0f 0 50%, #fff 0 75%, #0b0b0f 0) 0 0/32px 32px;
-    border: 3px solid #080808;
+        conic-gradient(#fff 25%, var(--hd-ink, #0b0b0f) 0 50%, #fff 0 75%, var(--hd-ink, #0b0b0f) 0) 0 0/32px 32px;
+    border: 3px solid var(--hd-ink, #080808);
 }
 
 /* MARQUEE */
 
 .store-marquee {
     overflow: hidden;
-    border-top: 3px solid #080808;
-    border-bottom: 3px solid #080808;
+    border-top: 3px solid var(--hd-ink, #080808);
+    border-bottom: 3px solid var(--hd-ink, #080808);
     background: var(--store-yellow);
-    color: #080808;
+    color: var(--hd-ink, #080808);
     transform: rotate(-1deg) scale(1.015);
     transform-origin: center;
 }
@@ -361,9 +361,9 @@
     justify-content: space-between;
     align-items: end;
     padding: 22px;
-    border: 3px solid #080808;
-    color: #080808;
-    box-shadow: 8px 8px 0 #080808;
+    border: 3px solid var(--hd-ink, #080808);
+    color: var(--hd-ink, #080808);
+    box-shadow: 8px 8px 0 var(--hd-ink, #080808);
 }
 
 .feature-card + .feature-card {
@@ -499,10 +499,10 @@
 
 .store-product {
     overflow: hidden;
-    border: 3px solid #080808;
+    border: 3px solid var(--hd-ink, #080808);
     background: #f4f1e8;
     color: #09090d;
-    box-shadow: 9px 9px 0 #080808;
+    box-shadow: 9px 9px 0 var(--hd-ink, #080808);
     transition: transform .2s ease, box-shadow .2s ease;
 }
 
@@ -525,27 +525,27 @@
     display: grid;
     place-items: center;
     overflow: hidden;
-    border-bottom: 3px solid #080808;
+    border-bottom: 3px solid var(--hd-ink, #080808);
     background:
         radial-gradient(circle at 30% 20%, rgba(255,255,255,.7), transparent 18%),
-        linear-gradient(135deg, #ffd500 0 50%, #7257ff 50%);
+        linear-gradient(135deg, var(--hd-accent, #ffd500) 0 50%, #7257ff 50%);
 }
 
 .store-product[data-category="ropa"] .store-product-media {
     background:
         radial-gradient(circle at 68% 28%, rgba(255,255,255,.5), transparent 16%),
-        linear-gradient(135deg, #ffd500 0 46%, #ff7a00 46% 62%, #7257ff 62%);
+        linear-gradient(135deg, var(--hd-accent, #ffd500) 0 46%, #ff7a00 46% 62%, #7257ff 62%);
 }
 
 .store-product[data-category="accesorios"] .store-product-media {
     background:
-        linear-gradient(45deg, rgba(8,9,11,.12) 25%, transparent 25% 50%, rgba(8,9,11,.12) 50% 75%, transparent 75%) 0 0/34px 34px,
+        linear-gradient(45deg, rgba(var(--hd-ink-rgb, 8,9,11),.12) 25%, transparent 25% 50%, rgba(var(--hd-ink-rgb, 8,9,11),.12) 50% 75%, transparent 75%) 0 0/34px 34px,
         #16d9ff;
 }
 
 .store-product[data-category="colecciones"] .store-product-media {
     background:
-        radial-gradient(circle at 25% 30%, #ffd500 0 8%, transparent 8.5%),
+        radial-gradient(circle at 25% 30%, var(--hd-accent, #ffd500) 0 8%, transparent 8.5%),
         radial-gradient(circle at 75% 68%, #16d9ff 0 9%, transparent 9.5%),
         linear-gradient(135deg, #ff4f9a, #7257ff);
 }
@@ -583,14 +583,14 @@
     left: 14px;
     z-index: 2;
     padding: 8px 10px;
-    border: 2px solid #080808;
+    border: 2px solid var(--hd-ink, #080808);
     background: #fff;
-    color: #080808;
+    color: var(--hd-ink, #080808);
     font-size: 8px;
     font-weight: 900;
     letter-spacing: .08em;
     transform: rotate(-2deg);
-    box-shadow: 4px 4px 0 #080808;
+    box-shadow: 4px 4px 0 var(--hd-ink, #080808);
 }
 
 .store-product-body {
@@ -642,7 +642,7 @@
     align-items: center;
     justify-content: center;
     padding: 0 14px;
-    border: 2px solid #080808;
+    border: 2px solid var(--hd-ink, #080808);
     text-decoration: none;
     font-size: 9px;
     font-weight: 900;
@@ -651,7 +651,7 @@
 
 .store-buy {
     background: var(--store-yellow);
-    color: #080808;
+    color: var(--hd-ink, #080808);
     box-shadow: 4px 4px 0 var(--store-purple);
 }
 
@@ -664,9 +664,9 @@
 .store-empty {
     grid-column: 1 / -1;
     padding: 72px 20px;
-    border: 3px solid #080808;
+    border: 3px solid var(--hd-ink, #080808);
     background: var(--store-paper);
-    color: #080808;
+    color: var(--hd-ink, #080808);
     text-align: center;
     font-size: 10px;
     font-weight: 900;
@@ -683,12 +683,12 @@
     align-items: center;
     gap: 60px;
     padding: 70px 7%;
-    color: #080808;
+    color: var(--hd-ink, #080808);
     background:
         linear-gradient(120deg, transparent 0 61%, rgba(255,255,255,.30) 61% 63%, transparent 63%),
         var(--store-yellow);
-    border-top: 3px solid #080808;
-    border-bottom: 3px solid #080808;
+    border-top: 3px solid var(--hd-ink, #080808);
+    border-bottom: 3px solid var(--hd-ink, #080808);
 }
 
 .color-break-copy > span {
@@ -713,7 +713,7 @@
 .store-color-break > p {
     max-width: 620px;
     padding: 30px;
-    border: 3px solid #080808;
+    border: 3px solid var(--hd-ink, #080808);
     background: var(--store-pink);
     color: #fff;
     font-size: 18px;
@@ -748,9 +748,9 @@
     display: flex;
     flex-direction: column;
     padding: 24px;
-    border: 3px solid #080808;
-    color: #080808;
-    box-shadow: 8px 8px 0 #080808;
+    border: 3px solid var(--hd-ink, #080808);
+    color: var(--hd-ink, #080808);
+    box-shadow: 8px 8px 0 var(--hd-ink, #080808);
 }
 
 .store-process-grid article > span {
@@ -787,9 +787,9 @@
     justify-content: center;
     padding: 62px 7%;
     overflow: hidden;
-    border-top: 3px solid #080808;
+    border-top: 3px solid var(--hd-ink, #080808);
     background:
-        radial-gradient(circle at 80% 30%, rgba(255,213,0,.78), transparent 18%),
+        radial-gradient(circle at 80% 30%, rgba(var(--hd-accent-rgb, 255,213,0),.78), transparent 18%),
         radial-gradient(circle at 70% 70%, rgba(22,217,255,.55), transparent 24%),
         linear-gradient(120deg, var(--store-purple), #482ee6 55%, var(--store-pink));
 }
@@ -826,7 +826,7 @@
 
 .store-final-banner h2 strong {
     color: var(--store-yellow);
-    text-shadow: 5px 5px 0 #080808;
+    text-shadow: 5px 5px 0 var(--hd-ink, #080808);
 }
 
 .final-badge {
@@ -838,16 +838,16 @@
     height: 125px;
     display: grid;
     place-items: center;
-    border: 4px solid #080808;
+    border: 4px solid var(--hd-ink, #080808);
     border-radius: 50%;
     background: var(--store-yellow);
-    color: #080808;
+    color: var(--hd-ink, #080808);
     text-align: center;
     font-size: 46px;
     line-height: .7;
     font-weight: 900;
     transform: rotate(10deg);
-    box-shadow: 9px 9px 0 #080808;
+    box-shadow: 9px 9px 0 var(--hd-ink, #080808);
 }
 
 .final-badge small {
@@ -1068,13 +1068,13 @@
     bottom: 12px;
     z-index: 3;
     padding: 7px 9px;
-    border: 2px solid #080808;
+    border: 2px solid var(--hd-ink, #080808);
     background: rgba(255,255,255,.94);
-    color: #080808;
+    color: var(--hd-ink, #080808);
     font-size: 8px;
     font-weight: 900;
     letter-spacing: .08em;
-    box-shadow: 3px 3px 0 #080808;
+    box-shadow: 3px 3px 0 var(--hd-ink, #080808);
 }
 
 body.gallery-open {
@@ -1110,7 +1110,7 @@ body.gallery-open {
     padding: 22px;
     border: 2px solid rgba(255,255,255,.10);
     border-radius: 22px;
-    background: #101114;
+    background: var(--hd-dark, #101114);
     box-shadow: 0 25px 90px rgba(0,0,0,.55);
 }
 
@@ -1143,7 +1143,7 @@ body.gallery-open {
 .store-gallery-close:hover,
 .store-gallery-nav:hover {
     background: var(--store-yellow);
-    color: #080808;
+    color: var(--hd-ink, #080808);
 }
 
 .store-gallery-close {

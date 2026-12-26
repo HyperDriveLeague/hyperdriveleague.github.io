@@ -10,14 +10,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/app.css?v=6"><link rel="stylesheet" href="css/pilot-contract.css?v=1">
-  <link rel="stylesheet" href="css/pending.css?v=1">
-<style>.awards-card{background:linear-gradient(135deg,#3b290e,#d4a64e 45%,#f4db9c 55%,#76501a)!important;color:#241706!important;border:1px solid #f5d995!important}.awards-card h3,.awards-card p,.awards-card .access-index,.awards-card .access-state,.awards-card .module-link{color:#241706!important}</style></head>
+  <link rel="stylesheet" href="css/app.css?v=6&amp;theme=9"><link rel="stylesheet" href="css/pilot-contract.css?v=1&amp;theme=9">
+  <link rel="stylesheet" href="css/pending.css?v=1&amp;theme=9">
+<style>.awards-card{background:linear-gradient(135deg,#3b290e,#d4a64e 45%,#f4db9c 55%,#76501a)!important;color:#241706!important;border:1px solid #f5d995!important}.awards-card h3,.awards-card p,.awards-card .access-index,.awards-card .access-state,.awards-card .module-link{color:#241706!important}</style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&display=swap">
+    <link rel="stylesheet" href="/themes/vice-sunset.css?v=1">
+    <script src="/themes/theme.js?v=1"></script>
+</head>
 <body>
   <div class="background-grid" aria-hidden="true"></div>
   <main class="app-shell">
     <section id="authView" class="auth-view">
-      <div class="auth-brand"><span class="eyebrow">HYPERDRIVE LEAGUE</span><h1>Área privada</h1><p>Acceso para pilotos, Team Principals, staff y administración.</p></div>
+      <div class="auth-brand"><img class="hd-vice-only" src="/images/logo/hyperdrive-logo.png" alt="HyperDrive League" style="width:145px;margin-bottom:18px"><span class="eyebrow">HYPERDRIVE LEAGUE</span><h1>Área privada</h1><p>Acceso para pilotos, Team Principals, staff y administración.</p></div>
       <div class="auth-card"><div class="auth-card-header"><span class="status-dot"></span><span>ACCESO V2</span></div><form id="loginForm" class="login-form" novalidate><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required><label for="password">Contraseña</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required><button id="loginButton" class="primary-button" type="submit"><span>INICIAR SESIÓN</span></button><p id="loginMessage" class="form-message" role="status" aria-live="polite"></p></form><p class="auth-note">¿Todavía no tienes cuenta? <a style="color:var(--yellow);font-weight:800;text-decoration:none" href="auth.html?mode=register">Crear cuenta</a><br><a style="color:#b8bbc1;font-weight:700;text-decoration:none" href="auth.html?mode=forgot">He olvidado mi contraseña</a></p></div>
     </section>
 
@@ -36,10 +40,10 @@
       </section>
     </section>
 
-    <section id="dashboardView" class="dashboard-view is-hidden">
+    <section id="dashboardView" class="dashboard-view is-hidden"><nav class="hd-role-sidebar hd-vice-only" aria-label="Módulos disponibles"><img src="/images/logo/hyperdrive-logo.png" alt="HyperDrive League"></nav>
       <header class="topbar"><div><span class="eyebrow">HYPERDRIVE LEAGUE</span><h1>Control Center</h1></div><div class="topbar-actions"><div class="session-pill"><span class="status-dot"></span><span id="sessionLabel">Sesión activa</span></div><button id="logoutButton" class="secondary-button" type="button">Cerrar sesión</button></div></header>
       <section class="identity-panel"><div class="identity-main"><div class="driver-number" id="driverNumber">--</div><div><span class="panel-label">USUARIO</span><h2 id="displayName">Cargando…</h2><p id="userEmail" class="muted"></p><p id="driverBalance" class="identity-balance is-hidden">Saldo disponible: —</p></div></div><div id="rolesContainer" class="role-list" aria-label="Roles del usuario"></div></section>
-      <section class="section-heading"><div><span class="eyebrow">PERMISOS DETECTADOS</span><h2>Tu área de trabajo</h2></div><span id="seasonBadge" class="season-badge">TEMPORADA 9</span></section>
+      <section class="hd-race-panel hd-vice-only hd-private-next" data-hd-next><div><small>Temporada 9 · Próxima sesión</small><h2 data-hd-race>Australia</h2><p class="hd-race-info" data-hd-info>13–14 ENE · 22:00</p></div><div class="hd-race-clock" aria-label="Cuenta atrás"><div><strong>--</strong><span>DÍAS</span></div><div><strong>--</strong><span>HORAS</span></div><div><strong>--</strong><span>MIN</span></div><div><strong>--</strong><span>SEG</span></div></div><a class="hd-t9-link" href="/calendario-t9.html">Ver calendario →</a></section><section class="section-heading"><div><span class="eyebrow">PERMISOS DETECTADOS</span><h2>Tu área de trabajo</h2></div><span id="seasonBadge" class="season-badge">TEMPORADA 9</span></section>
       <section id="accessGrid" class="access-grid">
         <a class="access-card module-card module-anchor awards-card" data-role-card="admin,pilot" href="awards-t8.html?v=2" aria-label="Abrir HyperDrive Awards T8"><div class="access-card-top"><span class="access-index">★</span><span class="access-state">Sin acceso</span></div><h3>HYPERDRIVE AWARDS T8</h3><p>Gala, nominaciones, votación y seguimiento en directo.</p><span class="module-link">ABRIR AWARDS →</span></a>
         <article class="access-card module-card" data-role-card="pilot" data-module="pilot" tabindex="0" role="button" aria-label="Abrir módulo Piloto"><div class="access-card-top"><span class="access-index">01</span><span class="access-state">Sin acceso</span></div><h3>Piloto</h3><p>Perfil, estadísticas, resultados y superlicencia.</p><span class="module-link">ABRIR MÓDULO →</span></article>

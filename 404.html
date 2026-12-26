@@ -18,7 +18,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="apple-mobile-web-app-title" content="HyperDrive">
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?theme=9">
 
     <style>
         .error-page {
@@ -32,10 +32,10 @@
             background:
                 radial-gradient(
                     circle at 70% 30%,
-                    rgba(255, 213, 0, 0.08),
+                    rgba(var(--hd-accent-rgb, 255, 213, 0), 0.08),
                     transparent 32%
                 ),
-                #080808;
+                var(--hd-ink, #080808);
         }
 
         .error-page::before {
@@ -63,7 +63,7 @@
         .error-code {
             display: inline-block;
             margin-bottom: 18px;
-            color: #ffd500;
+            color: var(--hd-accent, #ffd500);
             font-size: 0.76rem;
             font-weight: 900;
             letter-spacing: 0.18em;
@@ -91,7 +91,7 @@
             width: 60px;
             height: 4px;
             margin: 28px auto;
-            background: #ffd500;
+            background: var(--hd-accent, #ffd500);
         }
 
         .error-actions {
@@ -121,14 +121,14 @@
         }
 
         .error-home {
-            color: #080808;
-            background: #ffd500;
-            border: 1px solid #ffd500;
+            color: var(--hd-ink, #080808);
+            background: var(--hd-accent, #ffd500);
+            border: 1px solid var(--hd-accent, #ffd500);
         }
 
         .error-home:hover {
             transform: translateY(-2px);
-            color: #ffd500;
+            color: var(--hd-accent, #ffd500);
             background: transparent;
         }
 
@@ -140,8 +140,8 @@
 
         .error-discord:hover {
             transform: translateY(-2px);
-            color: #ffd500;
-            border-color: rgba(255, 213, 0, 0.4);
+            color: var(--hd-accent, #ffd500);
+            border-color: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.4);
         }
 
         @media (max-width: 600px) {
@@ -164,6 +164,10 @@
             }
         }
     </style>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&display=swap">
+    <link rel="stylesheet" href="/themes/vice-sunset.css?v=1">
+    <script src="/themes/theme.js?v=1"></script>
 </head>
 
 <body>

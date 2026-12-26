@@ -3,15 +3,15 @@
    ========================================================= */
 
 :root {
-    --about-bg: #080808;
-    --about-card: #101010;
-    --about-card-light: #151515;
+    --about-bg: var(--hd-ink, #080808);
+    --about-card: var(--hd-dark, #101010);
+    --about-card-light: var(--hd-panel, #151515);
     --about-border: rgba(255, 255, 255, 0.09);
     --about-border-strong: rgba(255, 255, 255, 0.16);
     --about-text: #ffffff;
     --about-muted: #a4a4a4;
-    --about-yellow: #ffd500;
-    --about-yellow-soft: rgba(255, 213, 0, 0.1);
+    --about-yellow: var(--hd-accent, #ffd500);
+    --about-yellow-soft: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.1);
 }
 
 
@@ -73,7 +73,7 @@ body {
     display: flex;
     align-items: flex-end;
     overflow: hidden;
-    background: #050505;
+    background: var(--hd-ink, #050505);
 }
 
 .about-hero-image {
@@ -98,8 +98,8 @@ body {
         ),
         linear-gradient(
             0deg,
-            #080808 0%,
-            rgba(8, 8, 8, 0.7) 18%,
+            var(--hd-ink, #080808) 0%,
+            rgba(var(--hd-ink-rgb, 8, 8, 8), 0.7) 18%,
             transparent 54%
         );
 }
@@ -227,7 +227,7 @@ body {
     right: -100px;
     top: -100px;
     border-radius: 50%;
-    background: rgba(255, 213, 0, 0.08);
+    background: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.08);
     filter: blur(10px);
 }
 
@@ -278,7 +278,7 @@ body {
 
 .origin-side-card:hover {
     transform: translateY(-3px);
-    border-color: rgba(255, 213, 0, 0.32);
+    border-color: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.32);
     background: #141414;
 }
 
@@ -318,9 +318,9 @@ body {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
     overflow: hidden;
-    border: 1px solid rgba(255, 213, 0, 0.17);
+    border: 1px solid rgba(var(--hd-accent-rgb, 255, 213, 0), 0.17);
     border-radius: 9px;
-    background: #0e0e0e;
+    background: var(--hd-dark, #0e0e0e);
 }
 
 .turning-copy {
@@ -361,8 +361,8 @@ body {
     background:
         linear-gradient(
             145deg,
-            rgba(255, 213, 0, 0.14),
-            rgba(255, 213, 0, 0.015)
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.14),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.015)
         ),
         #121212;
 }
@@ -372,7 +372,7 @@ body {
     position: absolute;
     top: -40px;
     right: -15px;
-    color: rgba(255, 213, 0, 0.055);
+    color: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.055);
     font-size: 19rem;
     line-height: 1;
     font-weight: 950;
@@ -546,7 +546,7 @@ body {
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    border: 3px solid #080808;
+    border: 3px solid var(--hd-ink, #080808);
     background: #4d4d4d;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
@@ -554,8 +554,8 @@ body {
 .history-item.featured .history-dot {
     background: var(--about-yellow);
     box-shadow:
-        0 0 0 1px rgba(255, 213, 0, 0.45),
-        0 0 20px rgba(255, 213, 0, 0.14);
+        0 0 0 1px rgba(var(--hd-accent-rgb, 255, 213, 0), 0.45),
+        0 0 20px rgba(var(--hd-accent-rgb, 255, 213, 0), 0.14);
 }
 
 .history-content {
@@ -608,7 +608,7 @@ body {
     overflow: hidden;
     border: 1px solid var(--about-border);
     border-radius: 7px;
-    background: #0f0f0f;
+    background: var(--hd-dark, #0f0f0f);
     transition:
         border-color 0.2s ease,
         transform 0.2s ease;
@@ -616,7 +616,7 @@ body {
 
 .differences-grid article:hover {
     transform: translateY(-2px);
-    border-color: rgba(255, 213, 0, 0.25);
+    border-color: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.25);
 }
 
 .differences-grid article > span {
@@ -665,10 +665,10 @@ body {
     background:
         radial-gradient(
             circle at 85% 20%,
-            rgba(255, 213, 0, 0.07),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.07),
             transparent 35%
         ),
-        #101010;
+        var(--hd-dark, #101010);
 }
 
 .community-copy h2 {
@@ -736,7 +736,7 @@ body {
             rgba(255, 255, 255, 0.025),
             rgba(255, 255, 255, 0)
         ),
-        #0f0f0f;
+        var(--hd-dark, #0f0f0f);
 }
 
 .staff-card img {
@@ -841,8 +841,8 @@ body {
         linear-gradient(
             180deg,
             #191919 0%,
-            #101010 55%,
-            #090909 100%
+            var(--hd-dark, #101010) 55%,
+            var(--hd-ink, #090909) 100%
         );
 }
 
@@ -952,7 +952,7 @@ body {
     padding: 26px 0;
     border-top: 1px solid var(--about-border);
     border-bottom: 1px solid var(--about-border);
-    background: #0d0d0d;
+    background: var(--hd-dark, #0d0d0d);
 }
 
 .values-section .about-container {
@@ -992,15 +992,15 @@ body {
     position: relative;
     overflow: hidden;
     padding: 55px;
-    border: 1px solid rgba(255, 213, 0, 0.16);
+    border: 1px solid rgba(var(--hd-accent-rgb, 255, 213, 0), 0.16);
     border-radius: 10px;
     background:
         radial-gradient(
             circle at 90% 20%,
-            rgba(255, 213, 0, 0.11),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.11),
             transparent 34%
         ),
-        #101010;
+        var(--hd-dark, #101010);
 }
 
 .future-card::after {
@@ -1046,7 +1046,7 @@ body {
     padding: 0 20px;
     border: 1px solid var(--about-yellow);
     border-radius: 5px;
-    color: #080808;
+    color: var(--hd-ink, #080808);
     background: var(--about-yellow);
     font-size: 0.74rem;
     font-weight: 900;
@@ -1155,10 +1155,10 @@ body {
         background:
             linear-gradient(
                 0deg,
-                #080808 0%,
-                rgba(8, 8, 8, 0.9) 30%,
-                rgba(8, 8, 8, 0.36) 70%,
-                rgba(8, 8, 8, 0.25) 100%
+                var(--hd-ink, #080808) 0%,
+                rgba(var(--hd-ink-rgb, 8, 8, 8), 0.9) 30%,
+                rgba(var(--hd-ink-rgb, 8, 8, 8), 0.36) 70%,
+                rgba(var(--hd-ink-rgb, 8, 8, 8), 0.25) 100%
             );
     }
 

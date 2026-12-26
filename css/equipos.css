@@ -14,10 +14,10 @@
     background:
         radial-gradient(
             circle at top right,
-            rgba(255, 214, 0, 0.05),
+            rgba(var(--hd-accent-rgb, 255, 214, 0), 0.05),
             transparent 32%
         ),
-        #080808;
+        var(--hd-ink, #080808);
 }
 
 
@@ -43,7 +43,7 @@
     background:
         linear-gradient(
             135deg,
-            rgba(255, 214, 0, 0.07),
+            rgba(var(--hd-accent-rgb, 255, 214, 0), 0.07),
             transparent 42%
         );
 }
@@ -65,7 +65,7 @@
 
     letter-spacing: 0.18em;
 
-    color: #ffd600;
+    color: var(--hd-accent, #ffd600);
 }
 
 
@@ -154,7 +154,7 @@
 
     letter-spacing: 0.16em;
 
-    color: #ffd600;
+    color: var(--hd-accent, #ffd600);
 }
 
 
@@ -220,7 +220,7 @@
 ======================================== */
 
 .team-card {
-    --team-color: #ffd600;
+    --team-color: var(--hd-accent, #ffd600);
 
     position: relative;
 
@@ -243,7 +243,7 @@
             rgba(255, 255, 255, 0.035),
             rgba(255, 255, 255, 0.012)
         ),
-        #0e0e0e;
+        var(--hd-dark, #0e0e0e);
 
     box-shadow:
         0
@@ -464,7 +464,7 @@
     background:
         linear-gradient(
             to top,
-            #111111,
+            var(--hd-dark, #111111),
             transparent
         );
 

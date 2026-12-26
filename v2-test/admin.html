@@ -10,16 +10,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/app.css?v=5">
-  <link rel="stylesheet" href="css/admin.css?v=1">
-  <link rel="stylesheet" href="css/admin-onboarding.css?v=2">
-  <link rel="stylesheet" href="css/admin-role-editor.css?v=1">
-  <link rel="stylesheet" href="css/admin-roster.css?v=1">
-  <link rel="stylesheet" href="css/admin-bank.css?v=2">
-  <link rel="stylesheet" href="css/admin-wagering.css?v=3">
-  <link rel="stylesheet" href="css/admin-store.css?v=1">
-  <link rel="stylesheet" href="css/admin-navigation.css?v=1">
-  <link rel="stylesheet" href="css/admin-contracts.css?v=6">
+  <link rel="stylesheet" href="css/app.css?v=5&amp;theme=9">
+  <link rel="stylesheet" href="css/admin.css?v=1&amp;theme=9">
+  <link rel="stylesheet" href="css/admin-onboarding.css?v=2&amp;theme=9">
+  <link rel="stylesheet" href="css/admin-role-editor.css?v=1&amp;theme=9">
+  <link rel="stylesheet" href="css/admin-roster.css?v=1&amp;theme=9">
+  <link rel="stylesheet" href="css/admin-bank.css?v=2&amp;theme=9">
+  <link rel="stylesheet" href="css/admin-wagering.css?v=3&amp;theme=9">
+  <link rel="stylesheet" href="css/admin-store.css?v=1&amp;theme=9">
+  <link rel="stylesheet" href="css/admin-navigation.css?v=1&amp;theme=9">
+  <link rel="stylesheet" href="css/admin-contracts.css?v=6&amp;theme=9">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&display=swap">
+    <link rel="stylesheet" href="/themes/vice-sunset.css?v=1">
+    <script src="/themes/theme.js?v=1"></script>
 </head>
 <body>
   <div class="background-grid" aria-hidden="true"></div>
@@ -32,7 +36,7 @@
     <section id="loadingPanel" class="admin-message-card">Cargando configuración del sistema…</section>
     <section id="errorPanel" class="admin-message-card error is-hidden"></section>
 
-    <div id="adminContent" class="is-hidden">
+    <div id="adminContent" class="is-hidden"><section class="hd-theme-admin" aria-labelledby="hdThemeTitle"><h2 id="hdThemeTitle">Apariencia de HyperDrive</h2><p>Selecciona el tema global para la web pública y el área privada. Los datos y permisos no cambian.</p><form id="hdThemeForm"><label for="hdThemeSelect">Tema activo</label><select id="hdThemeSelect"><option value="principal">Tema principal</option><option value="vice">Tema T9 — Vice Sunset</option></select><button class="primary-button" type="submit">Aplicar tema</button><p role="status" aria-live="polite"></p></form></section>
       <nav class="admin-tabs" aria-label="Secciones de administración">
         <button class="admin-tab is-active" type="button" data-admin-tab="control">ADMINISTRACIÓN</button>
         <button class="admin-tab" type="button" data-admin-tab="store">TIENDA</button>

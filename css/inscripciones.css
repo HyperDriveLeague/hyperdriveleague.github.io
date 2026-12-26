@@ -3,16 +3,16 @@
    ========================================================= */
 
 :root {
-    --join-bg: #080808;
-    --join-card: #101010;
-    --join-card-light: #151515;
+    --join-bg: var(--hd-ink, #080808);
+    --join-card: var(--hd-dark, #101010);
+    --join-card-light: var(--hd-panel, #151515);
     --join-border: rgba(255, 255, 255, 0.09);
     --join-border-strong: rgba(255, 255, 255, 0.16);
     --join-white: #ffffff;
     --join-muted: #9b9b9b;
     --join-muted-dark: #6f6f6f;
-    --join-yellow: #ffd500;
-    --join-yellow-soft: rgba(255, 213, 0, 0.1);
+    --join-yellow: var(--hd-accent, #ffd500);
+    --join-yellow-soft: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.1);
 }
 
 
@@ -158,14 +158,14 @@ body {
     background:
         radial-gradient(
             circle at 76% 34%,
-            rgba(255, 213, 0, 0.09),
+            rgba(var(--hd-accent-rgb, 255, 213, 0), 0.09),
             transparent 32%
         ),
         linear-gradient(
             145deg,
-            #111111 0%,
-            #080808 50%,
-            #050505 100%
+            var(--hd-dark, #111111) 0%,
+            var(--hd-ink, #080808) 50%,
+            var(--hd-ink, #050505) 100%
         );
 }
 
@@ -207,7 +207,7 @@ body {
 
     border-radius: 50%;
 
-    background: rgba(255, 213, 0, 0.07);
+    background: rgba(var(--hd-accent-rgb, 255, 213, 0), 0.07);
 
     filter: blur(35px);
 }
@@ -304,7 +304,7 @@ body {
 }
 
 .join-primary-button {
-    color: #080808;
+    color: var(--hd-ink, #080808);
 
     background: var(--join-yellow);
 
@@ -330,7 +330,7 @@ body {
 .join-secondary-button:hover {
     transform: translateY(-2px);
 
-    border-color: rgba(255,213,0,0.35);
+    border-color: rgba(var(--hd-accent-rgb, 255,213,0),0.35);
 
     color: var(--join-yellow);
 }
@@ -347,7 +347,7 @@ body {
 
     padding: 35px 0 0;
 
-    background: #080808;
+    background: var(--hd-ink, #080808);
 }
 
 .join-intro {
@@ -429,7 +429,7 @@ body {
             rgba(255,255,255,0.025),
             transparent
         ),
-        #0f0f0f;
+        var(--hd-dark, #0f0f0f);
 
     transition:
         transform 0.2s ease,
@@ -440,7 +440,7 @@ body {
     transform: translateY(-3px);
 
     border-color:
-        rgba(255, 213, 0, 0.28);
+        rgba(var(--hd-accent-rgb, 255, 213, 0), 0.28);
 }
 
 .join-process-number {
@@ -468,14 +468,14 @@ body {
     padding: 0 10px;
 
     border:
-        1px solid rgba(255,213,0,0.25);
+        1px solid rgba(var(--hd-accent-rgb, 255,213,0),0.25);
 
     border-radius: 4px;
 
     color: var(--join-yellow);
 
     background:
-        rgba(255,213,0,0.03);
+        rgba(var(--hd-accent-rgb, 255,213,0),0.03);
 
     font-size: 0.62rem;
     font-weight: 900;
@@ -540,17 +540,17 @@ body {
     padding: 38px;
 
     border:
-        1px solid rgba(255,213,0,0.14);
+        1px solid rgba(var(--hd-accent-rgb, 255,213,0),0.14);
 
     border-radius: 9px;
 
     background:
         radial-gradient(
             circle at 85% 15%,
-            rgba(255,213,0,0.06),
+            rgba(var(--hd-accent-rgb, 255,213,0),0.06),
             transparent 35%
         ),
-        #101010;
+        var(--hd-dark, #101010);
 }
 
 .join-ticket-copy {
@@ -649,7 +649,7 @@ body {
 
     border-radius: 8px;
 
-    background: #101010;
+    background: var(--hd-dark, #101010);
 }
 
 .join-division-card::before {
@@ -764,7 +764,7 @@ body {
             rgba(255,255,255,0.02),
             transparent
         ),
-        #101010;
+        var(--hd-dark, #101010);
 }
 
 .join-reserve-main {
@@ -917,7 +917,7 @@ body {
 
     border-radius: 7px;
 
-    background: #0f0f0f;
+    background: var(--hd-dark, #0f0f0f);
 }
 
 .join-market-box span {
@@ -971,7 +971,7 @@ body {
 
     color: rgba(255,255,255,0.75);
 
-    background: #0f0f0f;
+    background: var(--hd-dark, #0f0f0f);
 
     font-size: 0.7rem;
     font-weight: 850;
@@ -1006,10 +1006,10 @@ body {
     background:
         radial-gradient(
             circle at 90% 15%,
-            rgba(255,213,0,0.05),
+            rgba(var(--hd-accent-rgb, 255,213,0),0.05),
             transparent 30%
         ),
-        #101010;
+        var(--hd-dark, #101010);
 }
 
 .join-rules-card h2 {
@@ -1047,7 +1047,7 @@ body {
     padding: 0 18px;
 
     border:
-        1px solid rgba(255,213,0,0.35);
+        1px solid rgba(var(--hd-accent-rgb, 255,213,0),0.35);
 
     border-radius: 5px;
 
@@ -1061,7 +1061,7 @@ body {
 }
 
 .join-rules-button:hover {
-    color: #080808;
+    color: var(--hd-ink, #080808);
 
     background: var(--join-yellow);
 }
@@ -1078,7 +1078,7 @@ body {
 
     padding: 70px 0 110px;
 
-    background: #080808;
+    background: var(--hd-ink, #080808);
 }
 
 .join-final-card {
@@ -1089,17 +1089,17 @@ body {
     text-align: center;
 
     border:
-        1px solid rgba(255,213,0,0.16);
+        1px solid rgba(var(--hd-accent-rgb, 255,213,0),0.16);
 
     border-radius: 10px;
 
     background:
         radial-gradient(
             circle at 50% 0%,
-            rgba(255,213,0,0.10),
+            rgba(var(--hd-accent-rgb, 255,213,0),0.10),
             transparent 38%
         ),
-        #101010;
+        var(--hd-dark, #101010);
 }
 
 .join-final-card h2 {
@@ -1143,7 +1143,7 @@ body {
 
     border-radius: 5px;
 
-    color: #080808;
+    color: var(--hd-ink, #080808);
 
     background:
         var(--join-yellow);
