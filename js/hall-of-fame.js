@@ -326,8 +326,92 @@
         }
     }
 
+
+    // Historical archive. Official totals are never recalculated from partial results.
+    function loadHistoricalArchive() {
+        const anchor = document.getElementById('historical-t7-champions') || document.querySelector('.records');
+        if (!anchor || document.getElementById('historical-archive')) return;
+        const section = document.createElement('section');
+        section.className = 'records';
+        section.id = 'historical-archive';
+        const header = document.createElement('header');
+        header.className = 'records-heading';
+        const title = document.createElement('h2');
+        title.textContent = 'Archivo histórico · Primera y Academy';
+        const picker = document.createElement('select');
+        picker.setAttribute('aria-label', 'Temporada del archivo histórico');
+        for (let n = 1; n <= 7; n++) {
+            picker.add(new Option('HyperDrive · T' + n, 'h' + n));
+            if (n >= 3) picker.add(new Option('Academy · T' + (n-2) + ' (equivalente T' + n + ')', 'a' + (n-2)));
+        }
+        const status = document.createElement('p');
+        status.setAttribute('role','status');
+        const output = document.createElement('div');
+        header.append(title,picker); section.append(header,status,output);
+        anchor.insertAdjacentElement('afterend',section);
+        function showTable(title, columns, rows) {
+            const heading = document.createElement('h3'); heading.textContent = title;
+            const scroll = document.createElement('div'); scroll.className = 'records-scroll';
+            const table = document.createElement('table');
+            const head = table.createTHead().insertRow();
+            columns.forEach(x => cell(head,'th',x,'col'));
+            const body = table.createTBody();
+            rows.forEach(values => { const row = body.insertRow(); values.forEach((v,i) => cell(row,i===0?'th':'td',v ?? '—',i===0?'row':undefined)); });
+            scroll.append(table); output.append(heading,scroll);
+        }
+        async function read(table, filter, select, sort) {
+            const result = [];
+            for (let offset=0;;offset+=500) {
+                const url = new URL('https://knyxattsjimsjefydcad.supabase.co/rest/v1/' + table);
+                url.search = new URLSearchParams({...filter,select,order:sort,limit:'500',offset:String(offset)}).toString();
+                const response = await fetch(url,{headers:{apikey:'sb_publishable_hLAzZZF6kki1xZ0Kyx6lfA_97kzSAmf'},cache:'no-cache'});
+                if (!response.ok) throw new Error('HTTP '+response.status);
+                const page = await response.json(); result.push(...page);
+                if (page.length < 500) return result;
+            }
+        }
+        let request = 0;
+        async function refresh() {
+            const token = ++request;
+            const a = picker.value[0] === 'a', n = Number(picker.value.slice(1));
+            const filter = a ? {academy_season:'eq.'+n} : {season_number:'eq.'+n};
+            output.replaceChildren(); status.textContent = 'Cargando archivo…';
+            try {
+                const [standings,sessions,results] = await Promise.all([
+                    read(a?'academy_historical_standings':'historical_final_standings',filter,'competition,position,entrant_name,team_name,points','competition,position'),
+                    read(a?'academy_historical_sessions':'historical_race_sessions',filter,a?'round_number,session_type,grand_prix,winner_name,pole_name,fastest_lap_name,source_file':'round_number,session_type,grand_prix,winner_name,fastest_lap_driver_name,source_file,details','round_number,session_type'),
+                    read(a?'academy_historical_results':'historical_race_results',filter,'round_number,session_type,driver_name,published_position,status,source_row','round_number,session_type,source_row')
+                ]);
+                if (token !== request) return;
+                const types = [['drivers','Pilotos'],['constructors','Constructores'],['superconstructors','Superconstructores']];
+                for (const [type,label] of types) {
+                    const list = standings.filter(s=>s.competition===type);
+                    if(list.length) showTable(label+' · clasificación oficial',['Pos.','Nombre','Equipo','Puntos'],list.map(s=>[s.position,s.entrant_name,s.team_name,s.points]));
+                }
+                const counts=new Map();
+                results.forEach(r=>{const k=r.round_number+'|'+r.session_type; counts.set(k,(counts.get(k)||0)+1)});
+                if(sessions.length) showTable('Sesiones documentadas',['Ronda','GP','Sesión','Ganador publicado','Pole','Vuelta rápida','Filas'],sessions.map(s=>[s.round_number,s.grand_prix,s.session_type,s.winner_name,a?s.pole_name:s.details?.pole?.name_original,a?s.fastest_lap_name:s.fastest_lap_driver_name,counts.get(s.round_number+'|'+s.session_type)||'—']));
+                const stats=new Map();
+                for (const r of results) {
+                    if(r.session_type!=='race'||!r.driver_name||!r.published_position||['DNF','DSQ','DNS','OUT'].includes(String(r.status).toUpperCase())||/^(ai-driver|piloto de ia|sin identificar)$/i.test(r.driver_name)) continue;
+                    const x=stats.get(r.driver_name)||{races:0,wins:0,podiums:0};
+                    x.races++; if(r.published_position===1)x.wins++; if(r.published_position<=3)x.podiums++;
+                    stats.set(r.driver_name,x);
+                }
+                if(stats.size) showTable('Estadísticas de carreras documentadas (por nombre publicado)',['Piloto','Clasificaciones','Victorias','Podios'],[...stats].sort((a,b)=>b[1].wins-a[1].wins||b[1].podiums-a[1].podiums||a[0].localeCompare(b[0],'es')).map(([name,s])=>[name,s.races,s.wins,s.podiums]));
+                status.textContent = standings.length+' posiciones oficiales · '+sessions.length+' sesiones registradas · '+results.length+' filas de resultados. Datos históricos parciales cuando falta documentación; los nombres originales no se fusionan automáticamente. Los puntos oficiales prevalecen sobre cualquier suma parcial. T8 independiente.';
+            } catch(error) {
+                if(token===request) status.textContent='No se pudo cargar el archivo histórico. Cambia la temporada para reintentar.';
+                console.error('Archivo histórico',error);
+            }
+        }
+        picker.addEventListener('change',refresh);
+        refresh();
+    }
+
     loadSeasonFiveChampions();
     loadSeasonSixChampions();
     loadSeasonSevenChampions();
+    loadHistoricalArchive();
     selectDivision(division);
 })();
