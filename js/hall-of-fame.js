@@ -12,6 +12,8 @@
         { division: 'hyperdrive', category: 'world', driver: 'SergiMarquez', seasons: [7] },
         { division: 'hyperdrive', category: 'constructors', driver: 'Raul', seasons: [5] },
         { division: 'hyperdrive', category: 'constructors', driver: 'Vermax', seasons: [5] },
+        { division: 'hyperdrive', category: 'constructors', driver: 'Iker', seasons: [6] },
+        { division: 'hyperdrive', category: 'constructors', driver: 'Cachii', seasons: [6] },
         { division: 'academy', category: 'world', driver: 'Juan Antonio', seasons: [1, 2] },
         { division: 'academy', category: 'world', driver: 'Ironser', seasons: [3] },
         { division: 'academy', category: 'world', driver: 'Eriknight', seasons: [4] },
@@ -224,6 +226,56 @@
         }
     }
 
+    // T6: official archive. Keep published points separate from the T8 stats.
+    async function loadSeasonSixChampions() {
+        const anchor = document.getElementById('historical-t5-champions') || document.querySelector('.records');
+        if (!anchor || document.getElementById('historical-t6-champions')) return;
+        const section = document.createElement('section');
+        section.className = 'records';
+        section.id = 'historical-t6-champions';
+        section.setAttribute('aria-labelledby', 'historical-t6-title');
+        const header = document.createElement('header');
+        header.className = 'records-heading';
+        const title = document.createElement('h2');
+        title.id = 'historical-t6-title';
+        title.textContent = 'Campeones oficiales · Temporada 6';
+        header.append(title);
+        const status = document.createElement('p');
+        status.setAttribute('role', 'status');
+        status.textContent = 'Cargando palmarés histórico…';
+        section.append(header, status);
+        anchor.insertAdjacentElement('afterend', section);
+        try {
+            const url = new URL('https://knyxattsjimsjefydcad.supabase.co/rest/v1/historical_champions');
+            url.search = new URLSearchParams({ season_number: 'eq.6', select: 'competition,entrant_name,team_name,points' }).toString();
+            const response = await fetch(url, { headers: { apikey: 'sb_publishable_hLAzZZF6kki1xZ0Kyx6lfA_97kzSAmf' }, cache: 'no-cache' });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const champions = await response.json();
+            const labels = [['drivers', 'Pilotos · Primera'], ['constructors', 'Constructores · Primera'], ['superconstructors', 'Superconstructores']];
+            if (!Array.isArray(champions) || champions.length !== labels.length || labels.some(([id]) => champions.filter(c => c.competition === id).length !== 1)) throw new Error('Clasificación histórica incompleta');
+            const scroll = document.createElement('div');
+            scroll.className = 'records-scroll';
+            const table = document.createElement('table');
+            const head = table.createTHead().insertRow();
+            ['Campeonato', 'Campeón', 'Puntos oficiales'].forEach(label => cell(head, 'th', label, 'col'));
+            const body = table.createTBody();
+            for (const [id, label] of labels) {
+                const c = champions.find(row => row.competition === id);
+                const row = body.insertRow();
+                cell(row, 'th', label, 'row');
+                cell(row, 'td', id === 'drivers' ? c.entrant_name + ' · ' + c.team_name : c.team_name);
+                cell(row, 'td', c.points);
+            }
+            scroll.append(table);
+            section.append(scroll);
+            status.textContent = 'Clasificaciones finales publicadas durante la T6 (2026). Academy correspondiente: T4.';
+        } catch (error) {
+            status.textContent = 'No se ha podido cargar el palmarés de la T6. Recarga la página para reintentar.';
+            console.error('Palmarés T6:', error);
+        }
+    }
+
     loadSeasonFiveChampions();
+    loadSeasonSixChampions();
     selectDivision(division);
 })();
