@@ -22,6 +22,7 @@
     ];
 
     const moreLinks = [
+        ['historico.html', 'HISTÓRICO'],
         ['qualy-historico.html', 'HISTÓRICO DE QUALY'],
         ['hall-of-fame.html', 'HALL OF FAME'],
         ['quienes-somos.html', 'QUIÉNES SOMOS'],
