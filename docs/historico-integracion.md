@@ -7,8 +7,8 @@
 - T8 se consulta por separado, sin importar sus resultados ni modificar sus ficheros originales. La clasificación oficial publicada de T8 (27/12) queda como instantánea de lectura, no como duplicado en Supabase: Iker 314, Racing Bulls 322; Álvaro 185, Blackstorm 169, Red Bull 291; Superconstructores Cadillac 596.
 
 ## Cobertura y discrepancias
-- HyperDrive T2: clasificación oficial y matriz de 15 columnas de puntuaciones disponibles; sin actas de sesiones individuales guardadas. No se deducen victorias, posiciones, poles o participaciones de los puntos.
-- HyperDrive T5: clasificación oficial disponible, sin actas individuales guardadas. No se reconstruyen.
+- HyperDrive T2: recuperado el archivo ampliado `HyperDrive_T02_Archivo_Historico(1).json`, que faltaba en la primera importación: 14 GP, 6 sprint, 356 filas individuales y 10 filas oficiales de constructores (IMG_0954). Las posiciones, poles explícitas y vueltas rápidas proceden de las actas transcritas, no de la matriz de puntos. Puntos y equipos por sesión no disponibles; se marcan N/D.
+- HyperDrive T5: recuperadas 12 actas oficiales IMG_0987–IMG_0998 (10 GP R3–R12, 2 sprint R3/R12; 240 filas). Se mantienen las puntuaciones de cada documento, incluso ajustes y doble puntuación en Qatar. No se deducen poles de la parrilla; hay parrillas ausentes/repetidas en las fuentes o transcripción. Australia y Japón (R1/R2, IMG_0999, IMG_1001–1003) solo cuentan con capturas de retransmisión, no acta definitiva; quedan pendientes.
 - Academy T2: faltan las actas de las dos Wild Sprint (Bakú y China) y Penalty Challenge (Qatar). Los desgloses no permiten reconstruir inequívocamente las sesiones ni explicar todas las diferencias. JuanAntonioMC: suma de columnas visibles 175, total publicado 190 (diferencia +15); se conserva 190.
 - Academy T3 Australia: clasificación posterior al GP, no acta completa; Diablo_Rojo figura con 26 en la columna y 27 en total. No se asignan posiciones a partir de puntos.
 - Los totales oficiales son la fuente de puntos acumulados y títulos aunque no coincidan con sumas de sesiones o matrices. No se aplica una homologación de sistemas de puntuación entre temporadas. Los récords deportivos se calculan solo de sesiones documentadas; los porcentajes y la regularidad son muestras parciales cuando falta cobertura.
@@ -21,6 +21,11 @@
 - `v2-test/historico-admin.html`: carga CSV/Excel o JSON manual, alias y correcciones por lote revisado. La cola es privada y la RPC verifica admin; las altas son idempotentes, T8 se rechaza, las correcciones explícitas registran antes/después. No recalcular totales oficiales automáticamente.
 - Las sesiones publicadas desde T9 se consultan automáticamente si el archivo declara temporada y existen resultados; se deduplican por división/temporada/ronda/tipo. Las clasificaciones oficiales nuevas deben importarse/revisarse cuando estén disponibles. El flujo no ha sido probado con una carrera real T9.
 - Validación: publicación real consultada en navegador; RLS y RPC comprobadas, ensayo transaccional revertido. No se ha ejecutado carga Excel real en producción. Los datos no disponibles no se inventan.
+
+## Recuperación posterior de actas
+- Importaciones incrementales: `docs/imports/historical_t2_recovered.sql` (commit cc591e7) y `docs/imports/historical_t5_recovered.sql` (233595a). Ambas limitadas a las temporadas 2 y 5 de HyperDrive, con ON CONFLICT DO NOTHING. Ninguna escritura T8 o Academy.
+- Verificación Supabase: T2 20 sesiones/356 resultados; T5 12 sesiones/240 resultados; se mantienen 30 pilotos oficiales T2 y 19 pilotos, 10 constructores y 10 superconstructores T5. En total, 156 sesiones, 2.826 resultados individuales y 438 filas oficiales tras añadir T2. Se conservan totales oficiales.
+- El histórico ya muestra las nuevas actas y rankings recalculados a partir de sesiones documentadas; GP y sprints separados.
 
 ## Continuación
 Importar únicamente actas originales adicionales si aparecen. Revisar alias ambiguos con confirmación documental. Mantener el aviso visible: * Los datos históricos aún se están procesando y pueden contener errores.
